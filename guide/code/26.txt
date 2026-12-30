@@ -1,0 +1,25 @@
+preparing and drawing the map
+@ 1-6 The preparation of the map
+A chain of two steps: prepare columns by their kind and then scale everything.
+p: Pipeline([...]) :: Chains steps: the output of one is the input of the next. It is explained in [>pipeline].
+p: ColumnTransformer([...]) :: Applies to each group of columns its own preparation.
+p: FunctionTransformer(np.log1p) :: Applies ln(1 + x) to the areas.
+p: SimpleImputer(strategy='median', add_indicator=True) :: [[impute]]: fills with the median and flags what was missing.
+p: OneHotEncoder(...) :: [[onehot]]: categories to columns of 0 and 1.
+p: StandardScaler() :: [[scale]] each column.
+@ 7 Run it
+<code>fit_transform</code> learns medians and averages, and returns the prepared table.
+@ 8-9 Four price ranges
+p: pd.qcut(..., q=4) :: Cuts the prices into four groups of the same size, the [[quartile|quartiles]].
+p: f'{i.left / 1e3:,.0f}...' :: Writes the range in thousands for the legend.
+@ 10-12 Three maps, one per perplexity
+It repeats the computation with 5, 30 and 50.
+p: TSNE(n_components=2, ...) :: Asks for a two-dimensional map.
+p: init='pca' :: Starts from a linear summary of the data instead of random positions. It makes the map more stable.
+h: <code>Z</code> has two numbers per home: its position.
+@ 13-15 Draw each range with its color
+p: price_range.cat.codes == code :: Chooses the homes of that range.
+p: Z[m, 0], Z[m, 1] :: Horizontal and vertical position of the chosen ones.
+@ 16 No numbers on the axes
+The axes of t-SNE have no units, so they are removed.
+@ 17-18 Legend, title and show

@@ -1,0 +1,115 @@
+<section id="journey" data-report="6.4" data-thread="That is the final model. It did not come out at the first try: this is the way, from the first attempts to the decision.">
+ <div class="head"><h2>Four stages, more than 30 experiments</h2><p>Each idea was tried against a [[control]] on the same partitions, and only entered if it lowered the error by 0.3 points or more.<span class="hint">Only bars of the same stage can be compared. Hover a stage.</span></p></div>
+ <div class="layout wide">
+  <div class="panel"><div class="g" data-v="stages"></div></div>
+  <div class="col">
+   <div class="panel fixed"><h3>How an idea is tried</h3><p><b>1.</b> The control is the current recipe. <b>2.</b> A single thing is changed, for example adding a group of columns. <b>3.</b> Both are measured on the same partitions. <b>4.</b> The change enters if it lowers the MAPE by 0.3 points or more.{{note: Why 0.3. A smaller difference can come only from which homes fall in each partition. A measured example: tuned XGBoost gave 17.15 % on the 10 partitions where it was chosen and 17.49 % when measured on 100. Those 0.34 points were luck of the choice.}}</p></div>
+   <div class="panel red fixed"><h3>Where the improvement came from</h3><p>Better <b>data</b>: 1.0 point on the homes both datasets share. Three groups of <b>columns</b>: 1.1 points. A tuned <b>model</b> instead of the control: 0.8.{{note: Each one is measured inside its own stage (E20, E20 and E22), so they are not exactly additive.}}</p></div>
+   <div data-cell="39" class="grow"></div>
+   <div class="questions">{{q: Why not compare across stages? :: The data change, and so do the homes used to evaluate and the protocol. 22.1 % of stage 1 and 17.5 % of stage 3 do not measure the same.}}{{q: What is 2 × 5? :: Two repetitions of 5 parts, 10 partitions. It is faster and serves to explore. What mattered was confirmed with 10 × 10.}}{{q: Was the test used at some point? :: No. Everything was decided with cross-validation inside the training data.}}</div></div>
+ </div>
+</section>
+<section id="stage1" data-report="6.4" data-thread="It started with the three portals and well-known models.">
+ <div class="head"><h2>Stage 1, the first models</h2><p>With the three portals no model went below 22 %: the brake was in the data, not in the model.<span class="hint">Click an experiment to see what it was and what was decided.</span></p></div>
+ <div class="layout wide">
+  <div class="panel"><h3>Validation MAPE, 2 × 5</h3><div class="g" data-v="first-models"></div></div>
+  <div class="col"><div class="panel grow scroll" id="first-d"></div>
+   <div class="panel blue fixed"><h3>A first complete evaluation</h3><p>Random Forest, on its own test set of that time: MAPE of 23.8 %. Its worst errors came from listings read badly. That set the course: improve the data.</p></div>
+   <div class="questions">{{q: So there was another test before? :: Yes, with another dataset and another model. Some cleaning rules come from its worst errors, and 50 of its homes are in the current test.}}</div></div>
+ </div>
+</section>
+<section id="stage2" data-report="6.4" data-thread="The problem was in the data, so the data were improved and then columns were added.">
+ <div class="head"><h2>Stage 2, better data and more variables</h2><p>With the complete data of portal A the error dropped 1.0 point on the shared homes, and three groups of new columns dropped another 1.1.<span class="hint">Experiment E20. Each bar is a group added alone to the control. Hover to see what it is.</span></p></div>
+ <div class="layout half">
+  <div class="panel"><h3>How much the error changes when each group is added</h3><div class="g" data-v="groups-e20"></div><p class="step" id="ge-p"></p></div>
+  <div class="col">
+   <div class="panel grow"><h3>The effect on the error <small>* on the homes present in both datasets</small></h3><div class="g" data-v="datasets-e20"></div></div>
+   <div class="panel fixed"><p>With the same model, [[hgb|HGB]], and the 1 227 homes present in both, the error went from <b>20.0 % to 19.0 %</b> with the new dataset. That is why it was adopted.</p></div>
+   <div class="questions">{{q: How are the two datasets compared? :: Only on the homes present in both, paired by their listings.}}{{q: Why did the areas of the text not help? :: The land area is missing in most homes. A column that is almost empty adds noise and few clues.}}{{q: Is any group significant on its own? :: No: with 10 partitions none is. The three adopted together are (p = 0.03).}}{{q: What are the signals of the listing? :: Number of photos, days published, length of the text and fees. They raised the error.}}</div></div>
+ </div>
+</section>
+<section id="stage3" data-report="6.4" data-thread="With data and columns fixed, it makes sense to ask which model is better.">
+ <div class="head"><h2>Stage 3, twelve families of models</h2><p>The three boosting models come first, and tuning them with Optuna gains a few more tenths.<span class="hint">A quick 2 × 5 exploration, experiment E21. Hover a bar to know what that model is.</span></p></div>
+ <div class="layout two">
+  <div class="panel"><div id="fam-o" class="options"></div><div class="g" data-v="families"></div><p class="small">Black line on each bar: ± 1 [[deviation|deviation]] between partitions. Dashed line: the control.</p></div>
+  <div class="col"><div data-cell="43" class="grow"></div>
+   <div class="panel fixed"><h3>Reading</h3><p>The three [[boosting|boosting]] models come first. “Tuned” means with 40 attempts of Optuna, explained in [>optuna]. Combining models adds at most 0.1 points over tuned XGBoost: it does not pass the rule.</p></div>
+   <div class="questions">{{q: Why does a neural network not win? :: With some 1 400 rows of tabular columns, trees tend to perform better. The PyTorch network got close, with more tuning work.}}{{q: Why is KNN so far behind? :: It predicts with the most similar homes in all columns at once, and the ones that do not matter also count to decide who is similar.}}{{q: Are the neighbors not KNN? :: The idea is the same, but only on the map and as one more variable inside the model.}}</div></div>
+ </div>
+</section>
+<section id="optuna" data-report="7" data-thread="XGBoost was among the first. Its best settings remain to be found, and they are searched automatically.">
+ <div class="head"><h2>How Optuna searches</h2><p>Each attempt builds the pipeline with a combination, measures it and uses that result to propose the next one: it starts at random and concentrates on the good zone.<span class="hint">Each point is an attempt, with its real error. Play the search or hover a point.</span></p></div>
+ <div class="layout two">
+  <div class="panel"><div id="se-o" class="options"></div><div class="g" data-v="search"></div><p class="step" id="se-p"></p></div>
+  <div class="col">
+   <div class="panel fixed"><h3>One attempt, step by step</h3><ol class="cycle">
+    <li><span>It <b>proposes</b> a combination, for example 4 levels, step 0.036 and filter at 80 %.</span></li>
+    <li><span>It <b>builds</b> the whole pipeline: neighbors, preparation, filter and model.</span></li>
+    <li><span>It <b>measures</b> the MAPE on 2 × 5 partitions by group, with other seeds than the 100 of the comparison.</span></li>
+    <li><span>It <b>learns</b>: it keeps combination → error and, with [[tpe|TPE]], proposes the next one near the good ones.</span></li></ol></div>
+   <div data-cell="58" class="grow"></div>
+   <div class="questions">{{q: Why does the report only read the search? :: The search already ran in <code>experiments/e25_final_model.py</code> and saved every attempt in a database file under <code>results/</code>. The cell only opens it with <code>load_study</code> and plots it.}}{{q: Why not try all combinations? :: With 9 settings and 5 values each it would be almost 2 million combinations, each trained 10 times. Optuna reached a stable zone with 60 attempts for XGBoost and 40 for Random Forest.}}{{q: Why other partitions to search? :: If the same 100 partitions served to choose the settings and then to compare the models, the chosen one would have an advantage.}}{{q: Why 2 × 5 and not 10 × 10? :: 60 attempts by 100 partitions would be 6 000 trainings per model. What was decisive was measured with 10 × 10.}}</div></div>
+ </div>
+</section>
+<section id="settings" data-report="7" data-thread="The search gives a winner. Before using it, one checks whether the result depends on hitting an exact number.">
+ <div class="head"><h2>The good zone is wide</h2><p>Many different combinations give almost the same error, so the result does not depend on fine tuning.<span class="hint">Choose a setting: each point is an attempt, horizontally the value it tried and vertically its error.</span></p></div>
+ <div class="layout two">
+  <div class="panel"><div id="st-o" style="display:grid;gap:6px"></div><div class="g" data-v="settings-search"></div><p class="step" id="st-p"></p></div>
+  <div class="col">
+   <div class="panel red fixed"><h3>Why the settings of E21 were delivered</h3><table>
+    <tr><th>XGBoost configuration</th><th class="n">On the 100 partitions</th></tr>
+    <tr><td>Best of this search (E25), which gave 17.52 % while searching</td><td class="n">17.75 %</td></tr>
+    <tr class="hl"><td>Best of the previous search (E21, 40 attempts), delivered</td><td class="n">17.50 %</td></tr></table>
+    <p>Each search picks the best of many on its 10 partitions, and part of that advantage is luck. Measured on 100, the difference is under 0.3 points: the surface is flat. The one that held up best stayed.</p></div>
+   <div data-cell="59" class="grow"></div>
+   <div class="questions">{{q: How would that optimism be avoided? :: With nested cross-validation: an inner layer chooses and an outer one measures. It was done afterwards, see [>checks].}}{{q: Does this choice affect the validation error? :: Slightly: choosing between them looked at the 100 partitions, so validation can be optimistic by a few tenths. That is why the independent figure is the one of the test, [>test].}}{{q: And if the other one had been used? :: XGBoost would still win: 17.75 % against 18.70 % of Random Forest. The choice of technique does not depend on this.}}</div></div>
+ </div>
+</section>
+<section id="confirm" data-report="6.4" data-thread="So far the exploration used 10 partitions. The finalists are measured again with 100.">
+ <div class="head"><h2>The finalists, on 100 partitions</h2><p>On 100 partitions tuned XGBoost ties with the average of three models, and it is chosen because it is a single one.<span class="hint">Experiment E22, 10 × 10 protocol. Each box summarizes 100 errors; hover to see its figures.</span></p></div>
+ <div class="layout two">
+  <div class="col"><div class="panel grow"><div class="g" data-v="finalists"></div></div>
+   <div class="panel red fixed"><h3>Why XGBoost alone and not the average of three</h3><p>The average wins by 0.06 points, a difference that cannot be told from chance ([[pvalue|p]] = 0.61). One model is easier to explain and use than three.</p></div></div>
+  <div class="col"><div data-cell="45" class="grow"></div>
+   <div class="questions">{{q: Why did 17.15 % become 17.49 %? :: In E21 the best of many attempts was chosen on 10 partitions, and part of that advantage was luck. With 100 partitions the figure returns to its level. That is why one confirms before deciding.}}{{q: What is the Holm correction? :: When many comparisons are made, some come out “significant” by chance. [[holm|Holm]] asks more of each one to compensate.}}{{q: What happened to Ridge of degree 2? :: In some partitions it predicted absurd prices: [[ridge|Ridge]] of degree 2 uses squares of the columns, which shoot up in atypical homes. Its mean MAPE was 141.7 %, so it went no further.}}</div></div>
+ </div>
+</section>
+<section id="not-adopted" data-report="6.4" data-thread="With XGBoost chosen, other ideas were tried to improve it. None passed the rule.">
+ <div class="head"><h2>What was tried and did not enter</h2><p>Weights, other portals, more location and one model per sector gave no clear improvement.<span class="hint">Experiments E23, E24, E27 and E28. Hover a bar to see its statistical test.</span></p></div>
+ <div class="layout two">
+  <div class="panel"><h3>Change against its control <small>points of MAPE · hover to see p</small></h3><div class="g" data-v="not-adopted"></div></div>
+  <div class="col"><div data-cell="47" class="grow"></div>
+   <div class="panel fixed"><h3>Reading</h3><p>Nothing gave a clear improvement. Splitting by sector makes it worse, because each model learns from fewer homes.</p></div>
+   <div class="questions"><button data-code="50"></button>{{q: What are the weights 1/√price? :: They make a cheap home count more when training. It lowers the MAPE because an error in dollars is a larger percentage there, at the cost of the expensive ones. A later check showed that most of it is just predicting lower.}}{{q: What does Moran's I measure? :: Whether the errors of nearby homes resemble each other. [[moran|Moran]] gives 0.095: there is a weak signal. Some location is missing, but little.}}{{q: Does the model mix the three sectors? :: It was measured. One model per sector is worse.}}</div></div>
+ </div>
+</section>
+<section id="sophisticated" data-report="6.5" data-thread="One by one they were not enough. And all together, without caring about simplicity?">
+ <div class="head"><h2>A second road, with no limit of complexity</h2><p>Adding everything that helped a little and public location data, the error dropped on a holdout, with an interval that reaches zero.<span class="hint">Experiment E29. Click a variant to see what it is.</span></p></div>
+ <div class="layout two">
+  <div class="panel"><h3>13 variants on 50 partitions <small>validation MAPE</small></h3><div class="g" data-v="variants"></div><p class="step" id="va-p"></p></div>
+  <div class="col"><div data-cell="53" class="grow"></div>
+   <div class="panel fixed"><h3>On the holdout of 282 homes, used once</h3><table id="va-h"></table></div>
+   <div class="questions">{{q: What is the holdout? :: A 20 % of the training data set aside before trying variants, to check the chosen one at the end. It is not the test of [>test].}}{{q: What does the interval of the difference say? :: It is the [[interval|confidence interval]] of the difference of MAPE. It goes from a large improvement to a slight worsening: with 282 homes one cannot say how much. That is why it was measured again on 100 partitions.}}</div></div>
+ </div>
+</section>
+<section id="decision" data-report="6.5" data-thread="The complex road was promising. It was compared with the simple one on the same 100 partitions, and decided before opening the test.">
+ <div class="head"><h2>Why the conservative model stayed</h2><p>On the 100 partitions the sophisticated one lowers the MAPE without significance and worsens the error in dollars.<span class="hint">Experiment E30. Each square is a partition: blue if the sophisticated one wins.</span></p></div>
+ <div class="layout two">
+  <div class="panel"><h3>Sophisticated minus conservative</h3><div class="g" data-v="duel-e30"></div></div>
+  <div class="col"><div class="panel fixed"><table id="de-t"></table></div>
+   <div data-cell="55" class="grow"></div>
+   <div class="panel red fixed"><h3>The decision</h3><p>The MAPE goes down a little without significance and the error in dollars goes <b>up</b> with significance, with seven more pieces. It does not meet the criterion.</p></div>
+   <div class="questions">{{q: Why does it get worse in dollars? :: The weights 1/√price take care of cheap homes at the cost of expensive ones, where the same percentage is many more dollars.}}{{q: What did this road leave? :: That location from public data can replace the neighbors' price per m² without losing accuracy. It is the natural next step, without the weights.}}</div></div>
+ </div>
+</section>
+<section id="checks" data-report="9" data-thread="With everything decided, the claims of the project were put to the test. It changes nothing in the model.">
+ <div class="head"><h2>Checks of the final model</h2><p>A simpler model would do almost as well: the filter and the neighbors can be removed without a measurable loss. And validation is about half a point optimistic.<span class="hint">Experiments E31 and E32, training data only, on 50 new partitions.</span></p></div>
+ <div class="layout two">
+  <div class="panel"><h3>What changes if a piece is removed or the model replaced <small>points of MAPE against the final model</small></h3><div class="g" data-v="checks"></div></div>
+  <div class="col">
+   <div class="panel fixed"><h3>A linear model given every chance</h3><p>A Ridge tuned on absolute error, with curves and interactions, was tried as well. The best linear model stays about <b>1 point</b> of MAPE behind, with a slightly better median error.</p></div>
+   <div class="panel fixed"><h3>How optimistic is validation?</h3><p>Choosing and measuring on separate homes ([[nested|nested cross-validation]]) gives <b>18.1 %</b> against 17.6 % on the same partitions: about 0.5 points, with an interval that goes from −0.1 to 1.1. It may also be none.</p></div>
+   <div class="panel red fixed"><h3>Audit</h3><p>The experiments that compare or join datasets were repeated after correcting how the same home is recognized across datasets. The effects came out smaller; the decisions and the final model did not change.</p></div>
+   <div class="questions">{{q: Why not switch to the simpler model? :: The test set had been opened already. Changing the model now would turn the test into a tool for choosing, and its figure would no longer be independent.}}{{q: What is nested cross-validation? :: An inner cross-validation picks the settings and an outer one, with homes the search never saw, measures the result.}}</div></div>
+ </div>
+</section>

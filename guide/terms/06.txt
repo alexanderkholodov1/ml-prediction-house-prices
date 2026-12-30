@@ -1,0 +1,50 @@
+=== haversine | haversine | haversine
+c: Formula for the shortest distance between two points on a sphere, such as the Earth.
+f: d = 2R · arcsin √( sin²(Δlat/2) + cos(lat₁)·cos(lat₂)·sin²(Δlon/2) )
+l: Coordinates are angles, not meters, and a degree of longitude measures less the farther you are from the equator. The formula turns the difference of angles into an arc over the sphere. R is the radius of the Earth, about 6 371 km.
+p: It is the distance the neighbors step uses, inside the [[balltree|BallTree]].
+=== pipeline | Pipeline | [Pp]ipeline
+c: A chain of steps that behaves as a single model: each step receives what the previous one hands over.
+l: When training, each step learns only from the training data. When predicting, it applies what it learned without learning again. // That prevents leakage: the median that fills in missing values, for example, never uses validation homes.
+p: Four steps: neighbors, prepare, filter and model.
+=== median | Median | \b[Mm]edian
+c: The value left in the middle when the data are sorted: half are below it and half above.
+l: With an even number of data, it is the average of the two in the middle. Unlike the average, an extreme value hardly moves it.
+e: Prices of 100, 200 and 900 thousand: the median is 200 and the average, 400.
+p: It is used for the neighbors' price per m², to fill in missing values and as the baseline.
+=== impute | Imputation with a flag | \b[Ii]mput
+c: Filling in a missing value with a reasonable one, here the median, and adding a column that marks where it was missing.
+l: The median is computed only with the training part of each partition. The extra column is 1 where the value was missing, in case the fact that it is missing says something.
+e: A home without its covered area receives the training median, and its column “covered area was missing” is 1.
+=== onehot | One-hot | [Oo]ne-hot
+c: Turning a category into columns of 0 and 1, one for each possible value.
+l: A model works with numbers. Numbering the sectors 1, 2 and 3 would invent an order that does not exist.
+e: The sector Cumbayá becomes three columns: cumbaya = 1, puembo = 0, tumbaco = 0.
+=== filter | Variable filter | \b[Ff]ilter\b
+c: A step that scores each column on its own by its relation with the price and lets only the best ones through.
+f: F = r² ÷ (1 − r²) × (n − 2)
+l: For each column, a straight line is fitted against log(price), and its correlation r becomes the <b>F statistic</b>. It is high if the line explains a lot. // It is a “filter” because it does not train the model: it is fast and independent of it.
+p: <code>SelectPercentile(f_regression, percentile=70)</code> keeps the best 70 % of the columns, again in every partition.
+=== ttr | TransformedTargetRegressor | TransformedTargetRegressor
+c: A wrapper that transforms the answer before training and returns it to its scale when predicting.
+l: When training it applies <code>np.log</code> to the price. When predicting it applies <code>np.exp</code> to what the model says. Whoever uses it only sees dollars.
+p: It wraps the whole pipeline. That is why the neighbors step receives the price already as a logarithm.
+=== nan | NaN | \bNaN\b
+c: “Not a Number”: the mark of a missing value.
+l: It is not zero. Zero parking spaces is a fact; NaN means that the listing does not say. Any calculation with NaN gives NaN, and NaN is not even equal to itself.
+=== log | Logarithm | \b[Ll]ogarithm
+c: A scale where multiplying becomes adding: going from 100 to 200 thousand measures the same as going from 1 to 2 million.
+l: A 10 % error weighs the same in a cheap home and in an expensive one, so the expensive ones do not dominate the learning. Its inverse is the exponential, which returns to dollars.
+e: ln(195 000) = 12.181, and e^12.181 = 195 000.
+=== balltree | BallTree | BallTree
+c: A way of storing points in nested balls, so that the closest ones are found without measuring every distance.
+l: If a whole ball is farther than the last candidate, none of its points can be a neighbor and it is discarded at once.
+=== leakage | Information leakage | \b[Ll]eakage
+c: When the model receives, while learning or being measured, something it will not have in real use. The error looks lower than it is.
+e: If a home is described with its own price, the model copies the answer.
+=== partition | Partition | \b[Pp]artitions?\b
+c: One of the divisions of the training data: nine parts train and one validates.
+l: It is also called a fold. The units of a project always go together, to one side or the other.
+p: There are 100: 10 repetitions of 10 parts.
+=== class | Class
+c: In Python, a mold to create objects that store data and know how to do things.

@@ -1,0 +1,10 @@
+permutation importance
+@ 1-2 The error of the test
+@ 5-6 What is shuffled
+Each column on its own, and latitude with longitude together.
+@ 7-9 Start
+@ 10-17 Shuffle and measure, 10 times each
+p: rng.permutation(len(shuffled)) :: A random order of the homes.
+@ 18-19 Mean and deviation
+@ 20-24 The 15 most important ones, in bars
+@ 25 The ones that add nothing

@@ -1,0 +1,20 @@
+three charts of the price
+@ 1 Prepare three spaces
+A figure with 1 row and 3 columns. <code>ax[0]</code> is the first space.
+@ 2-3 Histogram in thousands of dollars
+p: bins=60 :: Deals the prices into 60 ranges and counts how many homes fall in each.
+p: / 1e3 :: Divides by 1 000.
+h: Almost everything piles up on the left and a long tail goes to the right.
+@ 4-5 The same histogram in logarithm
+p: np.log10 :: Logarithm in base 10: 5 is 100 000 and 6 is one million.
+h: Almost a bell is left.
+@ 6-7 Boxes by sector and type
+One box for each crossing, with the price axis on a logarithmic scale.
+p: hue='property_type' :: One color per type of home.
+@ 8 Arrange and show
+@ 9 Measure the skewness
+p: .skew() :: 0 if symmetric; positive if the long tail is on the right.
+@ 10 Median of each crossing
+p: .groupby([...]) :: Splits the table into groups.
+p: .unstack() :: Turns the type from rows into columns.
+p: .round(-3) :: Rounds to thousands.

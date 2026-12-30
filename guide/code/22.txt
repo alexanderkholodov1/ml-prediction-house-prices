@@ -1,0 +1,13 @@
+quality review
+@ 1 Percentage missing
+p: .isna().mean() :: Yes or no per cell; the average is the proportion missing.
+p: KEYWORDS[:1] :: Only the first one, because the 14 are missing together.
+@ 2 Show it as a table
+@ 3-4 Look for duplicates
+It counts homes with the same identifier and listings that are in two homes.
+p: .str.split('|').explode() :: A home can come from several listings, separated by a bar. It separates them, one per row.
+p: .duplicated().sum() :: Counts the repeated ones.
+@ 6 Price per m², only to review
+Price divided by the covered area. If it is missing, it uses the total.
+@ 7 Look at the extremes
+p: .quantile([0.01, 0.5, 0.99]) :: Percentiles 1, 50 and 99.

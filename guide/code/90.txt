@@ -1,0 +1,7 @@
+the three levels for both models
+@ 1 Read the saved results
+@ 2-4 Training, validation and test
+The same four metrics at each level, for both models.
+@ 5-6 One table
+@ 7-8 The difference on the test
+With its 95 % interval by project bootstrap.

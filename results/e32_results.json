@@ -1,0 +1,454 @@
+{
+ "linear": {
+  "final model": {
+   "mape": 17.634994101352138,
+   "median": 13.952940140845072,
+   "mae": 81083.14703579666,
+   "r2": 0.7516599213898053,
+   "difference": 0.0,
+   "nadeau_bengio_p": null
+  },
+  "final model, enough neighbors": {
+   "mape": 17.588262997366773,
+   "median": 13.797772742818056,
+   "mae": 81229.76341265968,
+   "r2": 0.7522409389544197,
+   "difference": -0.046731103985366215,
+   "nadeau_bengio_p": 0.6793857523721301
+  },
+  "Ridge (E31)": {
+   "mape": 18.989549360920595,
+   "median": 13.794994912136815,
+   "mae": 89199.37408781947,
+   "r2": 0.5037712046897087,
+   "difference": 1.3545552595684536,
+   "nadeau_bengio_p": 0.02316972568636623
+  },
+  "Ridge, tuned": {
+   "mape": 19.030706540187623,
+   "median": 13.880105388067596,
+   "mae": 89514.78339707252,
+   "r2": 0.4997167361133957,
+   "difference": 1.3957124388354836,
+   "nadeau_bengio_p": 0.02145326413813861
+  },
+  "Ridge, tuned, curves and interactions": {
+   "mape": 19.41970553116901,
+   "median": 14.62491360715984,
+   "mae": 97243.39587275717,
+   "r2": -0.3248492627749742,
+   "difference": 1.7847114298168714,
+   "nadeau_bengio_p": 0.0056927283778741705
+  },
+  "linear model of the median": {
+   "mape": 18.5938165161749,
+   "median": 13.917966904252868,
+   "mae": 87071.94209544186,
+   "r2": 0.6083912340501851,
+   "difference": 0.958822414822761,
+   "nadeau_bengio_p": 0.03949648628907723
+  },
+  "linear model of the median, curves and interactions": {
+   "mape": 19.09454998150225,
+   "median": 14.159335326365474,
+   "mae": 94789.36587912949,
+   "r2": -1.0748954005822613,
+   "difference": 1.4595558801501098,
+   "nadeau_bengio_p": 0.06245279191931745
+  }
+ },
+ "nested": {
+  "nested": 18.066303145779166,
+  "final_model_same_folds": 17.57127187212016,
+  "difference": 0.4950312736590011,
+  "nadeau_bengio_p": 0.08483487149714243,
+  "best_inner_score": 18.159184723489755,
+  "chosen_in": {
+   "keywords": 0.85,
+   "bedrooms_parking": 0.4,
+   "neighbors": 0.7
+  },
+  "folds": [
+   {
+    "inner": 18.22598760908814,
+    "nested": 15.59806071870855,
+    "fixed": 15.737597480921403,
+    "params": {
+     "percentile": 60,
+     "n_estimators": 1300,
+     "learning_rate": 0.0211816065023115,
+     "max_depth": 5,
+     "min_child_weight": 2.324946041035857,
+     "subsample": 0.7933196831859088,
+     "colsample_bytree": 0.7559393125162288,
+     "reg_lambda": 0.5328320540329108,
+     "objective": "reg:absoluteerror",
+     "keywords": true,
+     "bedrooms_parking": false,
+     "neighbors": false
+    }
+   },
+   {
+    "inner": 18.46626776463569,
+    "nested": 15.94753647395684,
+    "fixed": 15.809061081425718,
+    "params": {
+     "percentile": 100,
+     "n_estimators": 1000,
+     "learning_rate": 0.019828409761159373,
+     "max_depth": 3,
+     "min_child_weight": 1.6738774023944998,
+     "subsample": 0.8691432412877658,
+     "colsample_bytree": 0.8465103365097207,
+     "reg_lambda": 0.0013054285957775436,
+     "objective": "reg:absoluteerror",
+     "keywords": true,
+     "bedrooms_parking": false,
+     "neighbors": true
+    }
+   },
+   {
+    "inner": 18.323722992458947,
+    "nested": 18.44342595373738,
+    "fixed": 17.3153284687302,
+    "params": {
+     "percentile": 60,
+     "n_estimators": 700,
+     "learning_rate": 0.03178833925871084,
+     "max_depth": 3,
+     "min_child_weight": 1.8072579903367954,
+     "subsample": 0.9540447705399445,
+     "colsample_bytree": 0.7112962060344044,
+     "reg_lambda": 0.001667307365174494,
+     "objective": "reg:absoluteerror",
+     "keywords": true,
+     "bedrooms_parking": true,
+     "neighbors": true
+    }
+   },
+   {
+    "inner": 18.752917810272585,
+    "nested": 17.22049792754376,
+    "fixed": 16.560730231184774,
+    "params": {
+     "percentile": 100,
+     "n_estimators": 1200,
+     "learning_rate": 0.042228809799426434,
+     "max_depth": 2,
+     "min_child_weight": 1.9176862491925093,
+     "subsample": 0.5707391328201621,
+     "colsample_bytree": 0.6159019636924892,
+     "reg_lambda": 0.19681213517164436,
+     "objective": "reg:absoluteerror",
+     "keywords": false,
+     "bedrooms_parking": false,
+     "neighbors": true
+    }
+   },
+   {
+    "inner": 18.036484576679324,
+    "nested": 18.73584464074793,
+    "fixed": 17.9927958186591,
+    "params": {
+     "percentile": 70,
+     "n_estimators": 1200,
+     "learning_rate": 0.07355563975791189,
+     "max_depth": 3,
+     "min_child_weight": 6.123645303870663,
+     "subsample": 0.7209077711633509,
+     "colsample_bytree": 0.5062890912202687,
+     "reg_lambda": 0.002391384247266759,
+     "objective": "reg:absoluteerror",
+     "keywords": true,
+     "bedrooms_parking": true,
+     "neighbors": false
+    }
+   },
+   {
+    "inner": 17.792519619854353,
+    "nested": 18.207221468316,
+    "fixed": 18.49499256746003,
+    "params": {
+     "percentile": 70,
+     "n_estimators": 600,
+     "learning_rate": 0.030882973410262513,
+     "max_depth": 6,
+     "min_child_weight": 2.9286355135921203,
+     "subsample": 0.5238193030484296,
+     "colsample_bytree": 0.643352968014219,
+     "reg_lambda": 0.09138959028994706,
+     "objective": "reg:absoluteerror",
+     "keywords": true,
+     "bedrooms_parking": false,
+     "neighbors": true
+    }
+   },
+   {
+    "inner": 18.794444827860964,
+    "nested": 18.73684150351303,
+    "fixed": 18.2157311034871,
+    "params": {
+     "percentile": 70,
+     "n_estimators": 500,
+     "learning_rate": 0.019084498657894626,
+     "max_depth": 5,
+     "min_child_weight": 10.959926909104105,
+     "subsample": 0.9722749332845247,
+     "colsample_bytree": 0.5003445775149751,
+     "reg_lambda": 1.5313976916144112,
+     "objective": "reg:squarederror",
+     "keywords": true,
+     "bedrooms_parking": false,
+     "neighbors": true
+    }
+   },
+   {
+    "inner": 17.94865181837428,
+    "nested": 21.812770601887276,
+    "fixed": 21.754214488011176,
+    "params": {
+     "percentile": 80,
+     "n_estimators": 700,
+     "learning_rate": 0.013240780116728383,
+     "max_depth": 5,
+     "min_child_weight": 1.624924914630913,
+     "subsample": 0.8025278697753444,
+     "colsample_bytree": 0.8655017037754094,
+     "reg_lambda": 0.009633350752749579,
+     "objective": "reg:squarederror",
+     "keywords": true,
+     "bedrooms_parking": false,
+     "neighbors": true
+    }
+   },
+   {
+    "inner": 17.820043257409857,
+    "nested": 15.574293826245217,
+    "fixed": 15.644322390946153,
+    "params": {
+     "percentile": 80,
+     "n_estimators": 800,
+     "learning_rate": 0.0184100421256218,
+     "max_depth": 6,
+     "min_child_weight": 2.60076373804022,
+     "subsample": 0.6409742616900999,
+     "colsample_bytree": 0.6607757176109201,
+     "reg_lambda": 0.004579036612988496,
+     "objective": "reg:absoluteerror",
+     "keywords": true,
+     "bedrooms_parking": true,
+     "neighbors": true
+    }
+   },
+   {
+    "inner": 17.977523463932176,
+    "nested": 16.836876694493984,
+    "fixed": 16.560328015891926,
+    "params": {
+     "percentile": 80,
+     "n_estimators": 700,
+     "learning_rate": 0.011772851368597575,
+     "max_depth": 7,
+     "min_child_weight": 1.2821104544373991,
+     "subsample": 0.6014934327379536,
+     "colsample_bytree": 0.8001696591491037,
+     "reg_lambda": 0.07527652354775352,
+     "objective": "reg:absoluteerror",
+     "keywords": true,
+     "bedrooms_parking": false,
+     "neighbors": true
+    }
+   },
+   {
+    "inner": 17.769571589789948,
+    "nested": 21.478609688810206,
+    "fixed": 19.416932165278713,
+    "params": {
+     "percentile": 100,
+     "n_estimators": 700,
+     "learning_rate": 0.020208417421570958,
+     "max_depth": 4,
+     "min_child_weight": 2.4099199120615546,
+     "subsample": 0.7013644037304639,
+     "colsample_bytree": 0.6485556762682256,
+     "reg_lambda": 0.08615528900581283,
+     "objective": "reg:absoluteerror",
+     "keywords": true,
+     "bedrooms_parking": false,
+     "neighbors": false
+    }
+   },
+   {
+    "inner": 17.91089565089363,
+    "nested": 18.394751753166126,
+    "fixed": 16.856882164382974,
+    "params": {
+     "percentile": 90,
+     "n_estimators": 1200,
+     "learning_rate": 0.04862201052408281,
+     "max_depth": 3,
+     "min_child_weight": 2.9835515608859984,
+     "subsample": 0.6445530123392249,
+     "colsample_bytree": 0.8268304267386206,
+     "reg_lambda": 0.04396386393896776,
+     "objective": "reg:absoluteerror",
+     "keywords": false,
+     "bedrooms_parking": true,
+     "neighbors": true
+    }
+   },
+   {
+    "inner": 18.79078520538984,
+    "nested": 19.290166594769993,
+    "fixed": 17.796777462331434,
+    "params": {
+     "percentile": 100,
+     "n_estimators": 900,
+     "learning_rate": 0.01721148070504475,
+     "max_depth": 5,
+     "min_child_weight": 1.1566245698474507,
+     "subsample": 0.6132758197252417,
+     "colsample_bytree": 0.8820070737645405,
+     "reg_lambda": 0.01647205939496426,
+     "objective": "reg:absoluteerror",
+     "keywords": false,
+     "bedrooms_parking": false,
+     "neighbors": false
+    }
+   },
+   {
+    "inner": 17.329410451141133,
+    "nested": 19.15379679710834,
+    "fixed": 19.46751182618768,
+    "params": {
+     "percentile": 100,
+     "n_estimators": 700,
+     "learning_rate": 0.01671283744135439,
+     "max_depth": 7,
+     "min_child_weight": 1.6037008978566658,
+     "subsample": 0.6026430819997165,
+     "colsample_bytree": 0.6625427248501476,
+     "reg_lambda": 0.005063598879900999,
+     "objective": "reg:absoluteerror",
+     "keywords": true,
+     "bedrooms_parking": true,
+     "neighbors": true
+    }
+   },
+   {
+    "inner": 17.744488188392012,
+    "nested": 16.23407377947895,
+    "fixed": 15.74594285355504,
+    "params": {
+     "percentile": 80,
+     "n_estimators": 600,
+     "learning_rate": 0.018644988158569582,
+     "max_depth": 7,
+     "min_child_weight": 2.5017221271497037,
+     "subsample": 0.8192314212976947,
+     "colsample_bytree": 0.7886923401775017,
+     "reg_lambda": 0.5842565287767818,
+     "objective": "reg:absoluteerror",
+     "keywords": true,
+     "bedrooms_parking": true,
+     "neighbors": true
+    }
+   },
+   {
+    "inner": 17.929359203783832,
+    "nested": 20.415606163485972,
+    "fixed": 19.23891279650451,
+    "params": {
+     "percentile": 90,
+     "n_estimators": 400,
+     "learning_rate": 0.025469143376195696,
+     "max_depth": 4,
+     "min_child_weight": 1.0026394770150193,
+     "subsample": 0.5691550075572921,
+     "colsample_bytree": 0.6932805183400924,
+     "reg_lambda": 0.0775490521718366,
+     "objective": "reg:squarederror",
+     "keywords": true,
+     "bedrooms_parking": false,
+     "neighbors": true
+    }
+   },
+   {
+    "inner": 17.73916378006204,
+    "nested": 16.901968811817586,
+    "fixed": 16.703329548382897,
+    "params": {
+     "percentile": 60,
+     "n_estimators": 1200,
+     "learning_rate": 0.011701613116291597,
+     "max_depth": 5,
+     "min_child_weight": 2.059076374764411,
+     "subsample": 0.5334299534228504,
+     "colsample_bytree": 0.7697199283453766,
+     "reg_lambda": 0.012261188615851848,
+     "objective": "reg:absoluteerror",
+     "keywords": true,
+     "bedrooms_parking": false,
+     "neighbors": true
+    }
+   },
+   {
+    "inner": 18.69183789920787,
+    "nested": 15.716472575676383,
+    "fixed": 15.456021682175376,
+    "params": {
+     "percentile": 100,
+     "n_estimators": 1100,
+     "learning_rate": 0.040283250684557216,
+     "max_depth": 4,
+     "min_child_weight": 2.4598446166732733,
+     "subsample": 0.8394348801558212,
+     "colsample_bytree": 0.5343782720087477,
+     "reg_lambda": 0.09448405878088342,
+     "objective": "reg:absoluteerror",
+     "keywords": true,
+     "bedrooms_parking": true,
+     "neighbors": false
+    }
+   },
+   {
+    "inner": 18.442269361248474,
+    "nested": 19.090603319389384,
+    "fixed": 19.445393154967647,
+    "params": {
+     "percentile": 60,
+     "n_estimators": 1400,
+     "learning_rate": 0.04899649508597886,
+     "max_depth": 4,
+     "min_child_weight": 7.195592038602392,
+     "subsample": 0.6395233561525843,
+     "colsample_bytree": 0.7263654454375794,
+     "reg_lambda": 0.0020394185472737735,
+     "objective": "reg:absoluteerror",
+     "keywords": true,
+     "bedrooms_parking": true,
+     "neighbors": false
+    }
+   },
+   {
+    "inner": 18.697349399319968,
+    "nested": 17.536643622730374,
+    "fixed": 17.212632141919407,
+    "params": {
+     "percentile": 80,
+     "n_estimators": 1200,
+     "learning_rate": 0.019397962615364153,
+     "max_depth": 6,
+     "min_child_weight": 3.9076929075988938,
+     "subsample": 0.8102019741229449,
+     "colsample_bytree": 0.7473415254354774,
+     "reg_lambda": 0.1938342849319158,
+     "objective": "reg:absoluteerror",
+     "keywords": true,
+     "bedrooms_parking": false,
+     "neighbors": true
+    }
+   }
+  ]
+ }
+}

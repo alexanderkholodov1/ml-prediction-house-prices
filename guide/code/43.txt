@@ -1,0 +1,14 @@
+reading the experiments and the paired test
+@ 5-6 Read a saved result
+One line that opens a JSON file of <code>results/</code>.
+@ 9-14 Compare two variants
+The difference partition by partition, and two tests on it.
+p: stats.wilcoxon(d).pvalue :: Test on the ranks of the differences.
+p: (1 / len(d) + 1 / 9) :: The correction of Nadeau and Bengio, explained in [>corrected].
+@ 17-30 The three groups of E21
+Lists of names: untuned families, tuned ones and combinations.
+@ 31-41 Three panels of bars
+p: xerr=error :: A line on each bar with the standard deviation between partitions.
+p: panel.axvline :: A vertical line at the MAPE of the control.
+@ 42-44 The variants of the control
+How much each one changes against the control.

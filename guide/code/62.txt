@@ -1,0 +1,11 @@
+the error by filter
+@ 1 Read experiment E26
+The long experiment is not repeated: its saved result is read.
+@ 2-3 Turn it into a table
+p: .T.astype(float) :: Turns the table and reads the values as numbers.
+p: curve.index.astype(int) :: The percentages become whole numbers, to draw them on an axis.
+@ 5-10 Draw the curve
+One point per percentage, and a dashed line at the chosen one.
+p: panel.axvline(70, ...) :: A vertical line at 70 %.
+@ 11 Show the figures
+The table of the curve, rounded.

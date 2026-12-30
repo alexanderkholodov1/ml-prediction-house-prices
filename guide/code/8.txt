@@ -1,0 +1,11 @@
+the cleaning log
+@ 2 Read the log of the cleaning
+The private cleaning wrote down, step by step, how many rows each rule removed. That log is published; the rows are not.
+p: json.loads :: Turns the text of a JSON file into Python data.
+p: RESULTS :: The folder of the published results.
+@ 3 Show it as a table
+One line per step, with the rows before, after and the reason.
+p: pd.DataFrame :: Builds a table from the list of steps.
+@ 4-6 The totals
+It prints how many properties remained, how they were split and what the third pass added.
+p: f'...' :: A string with values inside braces, filled in when it runs.

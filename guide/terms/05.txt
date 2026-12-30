@@ -1,0 +1,12 @@
+=== spearman | Spearman correlation | Spearman
+c: A number between −1 and 1 that says whether two columns go up together (1), opposite (−1) or without relation (0). It uses ranks, not values.
+f: ρ = correlation of the ranks of x with the ranks of y
+=== quartile | Quartiles | [Qq]uartile
+c: The three values that cut the sorted data into four groups of the same size.
+e: In the real training data: USD 177 000, 258 000 and 410 000. A quarter of the homes cost more than 410 000.
+=== scale | Scaling | [Ss]cal(?:ing|ed|es the)\b
+c: Putting every column on the same scale: subtract its mean and divide by its standard deviation.
+p: Trees do not need it. t-SNE does, because it uses distances.
+=== tree | Decision tree | \b[Tt]rees?\b
+c: A model that asks yes or no questions about the columns and, at the end of each path, gives an answer.
+p: Each question splits the homes into two groups with more similar prices. The final groups are called leaves.

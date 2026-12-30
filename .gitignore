@@ -1,0 +1,15 @@
+# Private data never enters the repository: only the synthetic sample does.
+/data/*
+!/data/make_sample.py
+!/data/sample/
+
+outputs/
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+.vscode/
+.idea/
+.DS_Store
+catboost_info/

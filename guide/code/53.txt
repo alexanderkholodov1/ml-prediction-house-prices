@@ -1,0 +1,10 @@
+the second road, read from its results
+@ 3-8 Compare two sets of errors
+The same function as before, with its own name.
+p: wilcoxon(d).pvalue :: Test on the ranks of the differences.
+@ 11-14 The 13 variants
+Each one against the conservative model, on the same 50 partitions.
+@ 15-16 Show them
+@ 18-22 The holdout
+The chosen variant and the conservative one on homes set aside before trying.
+h: With 282 homes the interval is wide: it includes zero.

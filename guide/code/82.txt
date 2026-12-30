@@ -1,0 +1,8 @@
+errors of the test in figures
+@ 1-4 Predicted against real
+Each home is a point; the dashed line is a perfect prediction.
+@ 5-11 The log residual
+p: np.log(y_test / prediction) :: Above 0, the model fell short.
+@ 14-19 Error by segment
+By price range of the training quartiles, by type and by sector.
+p: .agg(['size', 'median', 'mean']) :: Count, median and mean of each group.

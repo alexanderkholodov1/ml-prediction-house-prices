@@ -1,0 +1,13 @@
+reading the training data and naming the columns
+@ 1 Read the table
+It opens the file and keeps it as a table in <code>df</code>.
+h: One row per home: {{=n}} invented ones here.
+@ 2-7 Four lists of columns
+They group the columns by how they will be prepared: areas, numbers, keywords of the description and categories.
+h: They are only names. They are used later in three places: the exploratory analysis walks them to draw and count; [>groups] joins them to build the table X; and in [>prep-cols] each list receives its own preparation.
+@ 8 Count by sector and type
+p: pd.crosstab(...) :: A two-way table: how many homes there are in each crossing.
+p: margins=True :: Adds the totals.
+@ 9-10 Three coverage figures
+p: .notna().mean() :: <code>notna</code> gives yes or no; the average of yes and no is the proportion of yes.
+p: :.0% :: Shows the number as a percentage without decimals.

@@ -1,0 +1,8 @@
+the model with everything, and location
+@ 1 Read E27 and E28
+@ 2-7 The steps of E27
+Each step adds a piece and is compared with the tuned XGBoost.
+@ 8-9 The attempts with location
+Neighborhood, coordinates and one model per sector, against the final model.
+@ 10-11 Report the controls and Moran's I
+@ 12-13 One table

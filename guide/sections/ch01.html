@@ -1,0 +1,20 @@
+<section id="problem" data-report="1" data-thread="Before the data and the model, the question: what to predict and why.">
+ <div class="head"><h2>The problem in one sentence</h2><p>The model receives the features of a home and answers how much is asked for it.<span class="hint">Move forward with the arrows to see homes it never saw. They are <b>invented</b>, from the synthetic sample, which is noisier than the real listings.</span></p></div>
+ <div class="layout wide">
+  <div class="panel"><h3>Test homes, one at a time <small>invented</small></h3><div class="g" data-v="guess"></div><p class="step" id="guess-p"></p></div>
+  <div class="col"><div class="panel grow scroll"><h3>What kind of problem it is</h3><p>It is [[regression|supervised regression]]: the model learns from examples with a known answer, and the answer is a number. That number is the [[asking|asking price]] in dollars.</p>
+   <h3>What it is for</h3><ul><li>Knowing whether a listing asks for more or less than similar ones.</li><li>Understanding which features weigh on the price.</li><li>Measuring how much of the price is explained by what a portal publishes.</li></ul></div>
+   <div class="panel red fixed"><h3>What goes in and what comes out</h3><p>23 features of the listing go in, such as area, bathrooms, sector and what the description mentions. One number comes out, the price.</p><p>Houses and apartments go in <b>one model</b>, and the type is one of the 23 columns.</p></div>
+   <div class="questions">{{q: Why not one model for houses and another for apartments? :: It was tried (experiment E6): two Random Forests, one per type, gave 22.7 % of error against 22.8 % of a single one. The difference is smaller than the rule of 0.3 points. A single model learns from all {{@train}} homes at once, and the type column lets it separate them when it helps.}}{{q: Is it an appraisal? :: No. It predicts what the advertiser asks. Closing prices are not published systematically in Ecuador, so there is nothing to train a closing-price model with.}}{{q: Why those three sectors? :: They are the valleys of Quito where the real estate market grows the most. The scope is bounded: it does not serve other sectors, land or rentals.}}{{q: What was built for this project? :: The [[dataset]] from the listings, the rules that turn descriptions into columns, the neighbors variable, and more than 30 documented experiments, each with its control and its decision.}}</div>
+  </div>
+ </div>
+</section>
+<section id="metrics" data-report="1" data-thread="Predicting a price always leaves an error. Comparing models requires one way of measuring it.">
+ <div class="head"><h2>How the error is measured</h2><p>The error is measured as a percentage of the price, the MAPE, so that a cheap home and an expensive one weigh the same.<span class="hint">Drag a blue bar and see which of the four metrics reacts the most.</span></p></div>
+ <div class="layout wide">
+  <div class="panel"><h3>Eight invented test homes <small>red dot: real price · blue bar: prediction, it can be dragged</small></h3><div class="g" data-v="metrics"></div><div class="options"><button class="option" id="met-0">Back to what the model predicted</button></div></div>
+  <div class="col"><div class="panel grow scroll" id="met-d"></div>
+  <div class="panel red fixed"><h3>Why the decisions use MAPE</h3><p>USD 50 000 of error is serious in an apartment of 150 000 and small in a house of 1 500 000. The percentage puts both on the same scale.</p></div>
+  <div class="questions">{{q: Then why the other three? :: Each one sees something different. [[mae|MAE]]: how many dollars. [[rmse|RMSE]]: whether there are huge errors. [[r2|R²]]: how much of the variation is explained.}}{{q: What flaw does MAPE have? :: It weighs errors in cheap homes more, because it divides by a small number, so it rewards predicting low. That is why it was never read alone.}}</div></div>
+ </div>
+</section>

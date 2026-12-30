@@ -1,0 +1,6 @@
+=== tfidf | TF-IDF and SVD | TF-IDF
+c: A way of turning a whole text into numbers: which words stand out in it, summarized in a few columns.
+p: Tried in experiment E20 on the descriptions; it did not help.
+=== regex | Regular expression | [Rr]egular expression
+c: A text pattern a program can search for.
+p: The rules of src/description.py are written with them.

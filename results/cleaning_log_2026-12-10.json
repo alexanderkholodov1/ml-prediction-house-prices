@@ -1,0 +1,113 @@
+{
+ "version": "2026-12-10",
+ "seed": 42,
+ "steps": [
+  {
+   "step": "1. Raw cards",
+   "before": 3323,
+   "after": 3323,
+   "change": 0,
+   "note": ""
+  },
+  {
+   "step": "2. Remove repeated cards (source + listing_id)",
+   "before": 3323,
+   "after": 2055,
+   "change": -1268,
+   "note": "same listing in several searches or pages"
+  },
+  {
+   "step": "3. Only houses and apartments for sale",
+   "before": 2055,
+   "after": 2055,
+   "change": 0,
+   "note": ""
+  },
+  {
+   "step": "4. Replace projects with their units",
+   "before": 2055,
+   "after": 2291,
+   "change": 236,
+   "note": "38 projects -> 274 units of 38 projects; excluded: 53 suites, 14 offices, 28 commercial premises, 3 consulting rooms"
+  },
+  {
+   "step": "5. Remove titles of rentals only, or of land",
+   "before": 2291,
+   "after": 2281,
+   "change": -10,
+   "note": "rentals only: 9, land: 1"
+  },
+  {
+   "step": "6. Require a price in USD",
+   "before": 2281,
+   "after": 2281,
+   "change": 0,
+   "note": ""
+  },
+  {
+   "step": "7. Remove prices < 15,000 USD (probable rental or mistake)",
+   "before": 2281,
+   "after": 2277,
+   "change": -4,
+   "note": ""
+  },
+  {
+   "step": "8. Sector according to the location label",
+   "before": 2277,
+   "after": 2277,
+   "change": 0,
+   "note": "outside the sector: 0"
+  },
+  {
+   "step": "8b. Remove listings with a \"from\" price (range of a project)",
+   "before": 2277,
+   "after": 2252,
+   "change": -25,
+   "note": "the price is the minimum of a project, not that of a specific property"
+  },
+  {
+   "step": "8c. Remove sales of partial ownership rights and of land",
+   "before": 2252,
+   "after": 2247,
+   "change": -5,
+   "note": "they are not the sale of a whole house or apartment"
+  },
+  {
+   "step": "8d. Remove listings whose price contradicts the one in their description",
+   "before": 2247,
+   "after": 2221,
+   "change": -26,
+   "note": "a single clear sale price in the text, different by more than 10 %"
+  },
+  {
+   "step": "8e. Remove \"from\" prices and sales of several homes, according to the description",
+   "before": 2221,
+   "after": 2187,
+   "change": -34,
+   "note": "\"from\" price: 27; several homes: 7"
+  },
+  {
+   "step": "9. Merge the same property (across listings)",
+   "before": 2187,
+   "after": 1722,
+   "change": -465,
+   "note": "price ±2%, area ±5%, year ±2; same sector, type, bedrooms, bathrooms and neighborhood"
+  }
+ ],
+ "third_pass": {
+  "properties_with_third_pass": 1630,
+  "coordinates": 1356,
+  "land_area": 411,
+  "covered_area": 37,
+  "parking_spaces": 3,
+  "age": 0,
+  "impossible_portal_covered_area": 13,
+  "impossible_covered_area_removed": 25,
+  "description_area_conflict": 65,
+  "price_from_description": 0,
+  "n_floors": 260
+ },
+ "properties": 1722,
+ "train": 1409,
+ "test": 313
+}

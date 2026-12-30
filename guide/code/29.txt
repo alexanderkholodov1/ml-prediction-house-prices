@@ -1,0 +1,21 @@
+data and variables of the model
+@ 1 Read the training data again
+So this part can run without depending on the previous one.
+h: <code>df</code> has one row per home: {{=n}} invented ones here, {{@train}} real ones in the project.
+@ 3-10 Which columns the model uses
+The ones that passed the rule of 0.3 points in experiment E20. They are split in lists because each list gets a different preparation inside the pipeline ([>prep-cols]).
+p: AREAS :: The two areas in m². They receive ln(1 + x) because they are very skewed.
+p: NUMERIC :: Five numbers: bathrooms, age in years, unit of a project (0/1), bedrooms and parking spaces.
+p: KEYWORDS :: The 14 keywords of the description: 1 if the listing mentions it, 0 if not.
+p: CATEGORICAL :: Sector and type, which are text. They become columns of 0 and 1.
+p: NEIGHBORS_ONLY :: Latitude, longitude and group. They are not predictors: they only serve to find the neighbors, and the pipeline removes them before the model.
+h: 2 areas, 5 numbers, 14 keywords, 2 categories and 3 auxiliary ones: 26 columns.
+@ 12-13 X, what the model may look at
+It takes those 26 columns. The price is not among them.
+p: .astype({...}) :: Changes the type of data: yes/no to 0 and 1, and the group to text.
+@ 14 y, what has to be predicted
+The column of the price.
+@ 15 The group of each row
+It will be used to deal the partitions without separating projects.
+@ 16 Check the sizes
+h: It prints the homes, the groups and the 26 input columns.

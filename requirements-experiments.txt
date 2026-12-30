@@ -1,0 +1,5 @@
+# Only for experiments/: E21 compares these families of models, and E27, E29 and E30 use LightGBM.
+-r requirements.txt
+lightgbm
+catboost
+torch
