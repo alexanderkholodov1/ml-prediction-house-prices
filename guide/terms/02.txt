@@ -1,0 +1,9 @@
+=== robots | robots.txt | robots\.txt
+c: A file where a website says which of its pages automated programs may read.
+p: It was respected on every request.
+=== captcha | CAPTCHA | CAPTCHA
+c: A test a website shows to tell people from programs.
+p: None was solved: when a portal blocked the collection, it was not visited again.
+=== scraping | Web scraping | [Ss]craping
+c: Reading web pages with a program and copying their data into a table.
+p: The data of this project come from it. The program is not published.

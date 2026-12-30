@@ -1,0 +1,30 @@
+=== control | Control | [Cc]ontrol
+c: The current recipe, against which a change is compared on the same partitions.
+p: A change enters if it lowers the validation MAPE by 0.3 points or more.
+=== hgb | HGB | \bHGB\b
+c: Histogram gradient boosting, the boosting of scikit-learn.
+p: The control of the second stage.
+=== deviation | Standard deviation | [Dd]eviation
+c: How far the values usually fall from their average.
+p: Here, how much the error changes from one partition to another.
+=== tpe | TPE | \bTPE\b
+c: The method Optuna uses to propose the next attempt, favoring the zones that gave good results.
+p: Tree-structured Parzen Estimator.
+=== pvalue | p-value | p-value
+c: The probability of seeing a difference this large if in truth there were none. Small means hard to explain by chance.
+p: Below 0.05 it is usually called significant.
+=== holm | Holm correction | Holm
+c: A way of asking more of each comparison when many are made at once.
+p: It sorts the p-values and multiplies each by the number of comparisons left.
+=== ridge | Ridge | \bRidge\b
+c: A linear model with a brake on large coefficients.
+p: A baseline that is stronger than the median.
+=== moran | Moran's I | Moran
+c: A number that says whether nearby places have similar values. 0 is no relation.
+p: Computed on the errors of the model.
+=== interval | Confidence interval | [Cc]onfidence interval
+c: A range that would contain the true value in most repetitions of the measurement.
+p: With 95 %, if it includes 0 the difference may be none.
+=== nested | Nested cross-validation | [Nn]ested
+c: An inner validation chooses the settings and an outer one, with other homes, measures the result.
+p: Experiment E32.

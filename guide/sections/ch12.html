@@ -1,0 +1,37 @@
+<section id="two-markets" data-report="3" data-thread="The model is a single one. Here you see how different the two markets it learns are.">
+ <div class="head"><h2>Two markets inside the same dataset</h2><p>An apartment costs less than a house, but each of its square meters costs more.<span class="hint">Change the measure. Real figures of the training set.</span></p></div>
+ <div class="layout two">
+  <div class="panel"><div id="tm-o"></div><div class="g" data-v="markets"></div><p class="step" id="tm-p"></p></div>
+  <div class="col">
+   <div class="panel fixed"><h3>Homes by type and sector</h3><table id="tm-t"></table></div>
+   <div class="panel grow scroll"><h3>The error of the model in each type <small>validation</small></h3><table id="tm-e"></table><p class="small">Houses vary more in price: land, finishes and condition weigh more, and the listing says little about them. In the test the two types come out alike, because with 88 apartments and 225 houses each figure can move a few points by chance.</p></div>
+   <div class="questions">{{q: Why is the square meter of an apartment more expensive? :: Smaller homes usually cost more per square meter, and in houses the area includes spaces that are paid less, and more of them are old.}}{{q: Are two models needed? :: It was tried in the first stage: a Random Forest for houses and another for apartments gave 22.7 % against 22.8 % with a single one, too little to pass the 0.3 point rule. A single model learns the difference from the type column and has more homes to learn from.}}</div></div>
+ </div>
+</section>
+<section id="words-by-type" data-report="4" data-thread="The same separation corrects a reading of the analysis of words.">
+ <div class="head"><h2>The keywords, inside each type</h2><p>When the types are separated, some associations change. “Gym” seemed to lower the price because it appears above all in apartments.<span class="hint">Hover each point to see how many homes mention the word. Real figures.</span></p></div>
+ <div class="layout wide">
+  <div class="panel"><h3>Median price with the word ÷ without it <small>1 = same price · 2 = double</small></h3><div class="g" data-v="words-split"></div><p class="small"><b>Gray:</b> all together ([>eda-areas]) · <b class="a">blue:</b> only houses · <b class="r">red:</b> only apartments · hollow point: fewer than 30 homes mention it.</p></div>
+  <div class="col"><div class="panel grow scroll"><h3>How it is read</h3><p>Each ratio divides the median price of the homes that mention the word by that of those that do not, inside the group of that point.</p><p id="ws-gym"></p></div>
+   <div class="panel red fixed"><p>No ratio is a cause. It measures which homes tend to mention the word. The model receives the word together with the type and the area, and learns the rest.</p></div>
+   <div class="questions">{{q: Does this change the model? :: No. It changes how the chart of the analysis is read.}}{{q: What is this effect called? :: Confounding, and when the direction flips when groups are joined, Simpson's paradox.}}</div></div>
+ </div>
+</section>
+<section id="project-map" data-report="13" data-thread="Where each thing lives and how it connects.">
+ <div class="head"><h2>How the project is organized</h2><p>The data go in one direction: listings, cleaned table, model and figures. Everything that can be public is in the repository.<span class="hint">Click a piece to read what it holds.</span></p></div>
+ <div class="layout wide"><div class="panel"><div class="g" data-v="project-flow"></div></div>
+  <div class="col"><div class="panel grow scroll" id="pf-d"></div><div class="questions">{{q: Why are the listings not in the repository? :: They belong to the portals and describe real homes. A synthetic dataset with the same columns lets everything run.}}{{q: Where is the report? :: notebooks/02_report.ipynb, with the outputs of the run on the real data.}}</div></div></div>
+</section>
+<section id="reproducibility" data-report="13" data-thread="What is needed to obtain these figures again, and what part AI had.">
+ <div class="head"><h2>Reproducibility and use of AI</h2><p>With the same seeds and versions, running the report gives the same figures. </p></div>
+ <div class="layout three">
+  <div class="panel scroll"><h3>When the report runs</h3><table><tr><th>Computed again</th><th>Read from results/</th></tr><tr><td>Exploratory analysis and t-SNE</td><td>Optuna searches</td></tr><tr><td>Neighbor variable</td><td>Filter curve (E26)</td></tr><tr><td>Learning curve</td><td>Experiments E20 to E30</td></tr><tr><td>The 300 trainings of the comparison</td><td>The sophisticated path</td></tr><tr><td>Statistical tests and interval</td><td></td></tr><tr><td>Test evaluation and importance</td><td></td></tr></table><p class="small">With the synthetic data everything runs, but the figures are not those of the text.</p></div>
+  <div class="panel scroll"><h3>[[seed|Seeds]]</h3><table><tr><td><b>42</b></td><td>Test set separation, models and draws</td></tr><tr><td><b>42 to 51</b></td><td>One per repetition in the 100 partitions</td></tr><tr><td><b>1000</b></td><td>Partitions of the Optuna search</td></tr></table><h3>Automatic tests</h3><p>Tests with <code>pytest</code> check, among other things, that no project is in both sets, that the neighbors do not use the own price and that the price does not enter through the description.</p></div>
+  <div class="col"><div class="panel grow scroll"><h3>Use of AI</h3><p><b>Code and text:</b> written with the help of AI assistants (Claude).</p><p><b>Decisions:</b> taken by the authors; each experiment states its rule and its result in <code>docs/experiments.md</code>.</p></div>
+   <div class="questions">{{q: Would the same numbers come out? :: With the versions of requirements.lock and the real data, yes. Another XGBoost version builds slightly different trees: 3.5.0 gives a test MAPE of 20.2 %.}}</div></div>
+ </div>
+</section>
+<section id="references" data-report="12" data-thread="The sources behind each technique.">
+ <div class="head"><h2>The references of the report</h2><p id="rf-n">Each source supports a technique or a concrete decision of the report.</p></div>
+ <div class="layout"><div class="panel scroll"><ol id="refs" style="columns:2 420px;column-gap:28px;padding:0;margin:0;list-style:none;font-size:13.5px"></ol></div></div>
+</section>

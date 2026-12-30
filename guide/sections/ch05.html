@@ -1,0 +1,70 @@
+<section id="explorer" data-report="3" data-thread="From here on only the training homes are looked at. First, where they are.">
+ <div class="head"><h2>Where the homes are</h2><p>The sector of each home is the one the advertiser chose in the listing; it is not computed from the map.<span class="hint">The homes on this map are the <b>invented</b> ones of the sample. Filter, hover a point and click it to see its card.</span></p></div>
+ <div class="layout wide">
+  <div class="panel"><div id="exp-f" style="display:grid;gap:8px"></div><div class="g" data-v="explorer"></div></div>
+  <div class="col"><div class="panel fixed" id="exp-n"></div><div class="panel grow scroll" id="exp-c"></div>
+   <div class="questions">{{q: Why are some homes outside their zone? :: The sector comes from the label of the listing, which the advertiser chooses. The three sectors touch and their limits are not evident, so some listings say one sector and their pin is among homes of another. They are left as they are: the model also uses the exact location, through the neighbors ([>neighbors]).}}{{q: What are the gray points? :: The homes that do not meet the chosen filter. The ones without an exact location do not appear on the map but do count in the figures above.}}</div></div>
+ </div>
+</section>
+<section id="eda-price" data-report="4.1" data-thread="They have been seen one by one. Now, what is to be predicted: the price.">
+ <div class="head"><h2>How the prices are spread</h2><p>The middle half of the real homes asks between USD 177 000 and 410 000, and a few houses reach several million: the price has a long tail to the right.<span class="hint">Switch between dollars and logarithm and hover the bars. The bars are drawn with the sample.</span></p></div>
+ <div class="layout two">
+  <div class="col"><div class="panel grow"><h3>Histogram of the price <small>each bar counts the homes that ask a price inside that range</small></h3><div id="hp-o"></div><div class="g" data-v="hist-price"></div><p class="step" id="hp-p"></p></div>
+   <div class="panel" style="flex:.8 1 0"><h3>Price by sector and type <small>box: the middle half of the sample · whisker: from 5 % to 95 % · red line: [[median|median]] of the real homes</small></h3><div class="g" data-v="boxes"></div></div></div>
+  <div class="col"><div data-cell="13" class="grow"></div>
+   <div class="questions"><button data-code="11"></button>{{q: Why not drop the houses of millions? :: They are real and the model has to be able to predict them. Impossible values already left in the cleaning. The logarithm keeps them from dominating.}}{{q: What is it called to look at the price like this? :: A <b>logarithmic transformation</b>. They are the same homes and prices; the scale of the axis changes. The chart uses log10 (<code>np.log10</code>) so the marks can be read in dollars. Training uses ln (<code>np.log</code>). The shape is the same with both.}}{{q: What is skewness? :: A number that measures how much longer the tail of one side is. 0 is symmetric; positive, tail to the right. The real price has 4.29; its logarithm, 0.81. <code>.skew()</code> computes it.}}</div></div>
+ </div>
+</section>
+<section id="eda-log" data-report="4.1" data-thread="The price has a long tail. This is what is done with it.">
+ <div class="head"><h2>Why the model learns the logarithm of the price</h2><p>In logarithm, an error of 10 % measures the same in an apartment of 150 000 as in a house of 1.5 million, and the expensive ones stop dominating the learning.<span class="hint">Move the error and compare the two lines.</span></p></div>
+ <div class="layout wide">
+  <div class="panel"><h3>The same error in an apartment and in an expensive house</h3><div class="g" data-v="log"></div><label class="slider"><span>Error of the prediction</span><input id="log-r" type="range" min="-40" max="40" value="10"><output id="log-o"></output></label></div>
+  <div class="col"><div class="panel grow scroll"><h3>What changes when learning</h3><p>A model tries to lower its total error. In dollars, missing by 10 % on the house weighs 10 times more than missing by 10 % on the apartment, and the model would only take care of the expensive ones.</p><p>In logarithm the two errors weigh <b>the same</b>. At the end the inverse operation, the exponential, is applied and the answer goes back to dollars.</p><p class="mono">ln(390 000) = 12.874<br>e^12.874 = 390 000</p></div>
+   <div class="panel red fixed"><h3>Also in the areas</h3><p>Price and area form almost a straight line when both are in logarithm. It helps the column [[filter|filter]], which looks for straight lines. [[tree|Trees]] do not change: they only look at the order.</p></div>
+   <div class="questions">{{q: Why log(1 + area) and not log(area)? :: Because log(0) does not exist. Adding 1 avoids it, and in an area of 150 m² it changes almost nothing.}}{{q: Is the answer in dollars right? :: Yes. Coming back from the logarithm, the model estimates a central price, not the average, which would be somewhat higher. For a percentage error that is what suits.}}</div></div>
+ </div>
+</section>
+<section id="eda-areas" data-report="4.2" data-thread="The price is known. Now, which features go up with it.">
+ <div class="head"><h2>What moves together with the price</h2><p>The larger the home, the more it asks: the covered area follows the price closely. The words of the description also go along, and that describes which homes mention them, not the cause of the price.<span class="hint">Hover the points and the bars.</span></p></div>
+ <div class="layout two">
+  <div class="col"><div class="panel grow"><h3>Price against area <small>each point is a home of the sample</small></h3><div id="ar-o"></div><div class="g" data-v="areas"></div><p class="step" id="ar-p"></p></div></div>
+  <div class="col"><div class="panel grow"><h3>Median price with the word ÷ without it <small>real homes · 1 = same price</small></h3><div class="g" data-v="words"></div></div>
+   <div class="questions"><button data-code="16"></button>{{q: Does a fireplace raise the price 85 %? :: No. It is an association: houses with a fireplace also tend to be larger and in better zones. The chart describes, it does not explain the cause.}}{{q: Why does a gym lower the price? :: It is mentioned much more in apartments than in houses, and apartments ask less. The ratio below 1 comes from the mix of types. See [>words-by-type].}}{{q: Why is the covered area better than the total? :: In houses, the total area includes the land. There are houses with thousands of m² of land and a moderate price.}}</div></div>
+ </div>
+</section>
+<section id="eda-corr" data-report="4.3" data-thread="The chart shows the relation. Correlation puts a number on it and lets all columns be compared.">
+ <div class="head"><h2>Spearman correlation</h2><p>The covered area orders the homes almost like the price (0.86); the age, little (0.33). And the predictors are very similar to one another.<span class="hint">Click a cell of the heat map to see its homes by rank. The numbers of the map are the real ones; the points, the sample.</span></p></div>
+ <div class="layout three" style="grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr)">
+  <div class="panel"><h3>[[spearman|Spearman]] of each pair of columns <small>1 = same order · 0 = no common order</small></h3><div class="g" data-v="heat"></div></div>
+  <div class="panel"><h3 id="rk-t"></h3><div class="g" data-v="ranks"></div><p class="step" id="rk-p"></p></div>
+  <div class="col"><div data-cell="19" class="grow"></div>
+   <div class="panel red fixed"><h3>Reading</h3><p>With the price: covered area 0.86, total area 0.83, bathrooms 0.76. Areas, bedrooms and bathrooms also go together (0.74 to 0.94), so their importance is shared among them.</p></div>
+   <div class="questions"><button class="more" data-card="reading-correlation">How it is computed and read, with six homes</button>{{q: Are old homes worth more? :: The correlation of the age is 0.33 and positive because used homes tend to be houses: their median age is 9 years, that of apartments 0, and houses ask more. It is not that old is worth more.}}{{q: Is it a problem that they repeat? :: For a linear regression, yes. It does not affect trees when predicting, but the importance has to be read with care ([>importance]).}}</div></div>
+ </div>
+</section>
+<section id="eda-missing" data-report="4.4" data-thread="Useful columns are not always complete. What is missing and what is odd are reviewed.">
+ <div class="head"><h2>Missing values, duplicates and outliers</h2><p>Almost all columns are complete. What is missing the most are the coordinates, 21.1 %, because the advertiser can show only the zone and not the point of the home.<span class="hint">Hover the bars. The percentages are the real ones.</span></p></div>
+ <div class="layout two">
+  <div class="col"><div class="panel" style="flex:1 1 0"><h3>Percentage missing in each column <small>of {{@train}} homes</small></h3><div class="g" data-v="missing"></div></div><div data-cell="22" class="grow"></div></div>
+  <div class="col">
+   <div class="panel grow scroll"><h3>Why coordinates are missing</h3><p>Only the points that the advertiser marked as <b>exact</b> and that fall in the three sectors are kept ([>ad]). The other <b>297 homes</b> are left without coordinates.</p><p class="m">Coordinates are not predictors: they only serve to find the neighbors ([>neighbors]).</p></div>
+   <div class="panel fixed"><h3>What else was reviewed <small>real homes</small></h3><table><tr><td>Homes with the same identifier</td><td class="n">0</td></tr><tr><td>One listing in two homes</td><td class="n">0</td></tr><tr><td>Price per m², percentiles 1 · 50 · 99</td><td class="n">USD 707 · 1 404 · 3 091</td></tr></table></div>
+   <div class="questions">{{q: Why not delete the rows with missing values? :: 21 % of the data would be lost just for the coordinates, and the model would not know what to do with an incomplete new home.}}{{q: How do you know no absurd prices remain? :: Between percentiles 1 and 99, the price per m² goes from USD 707 to 3 091. It is looked at only to review; it never enters as a predictor of the home itself.}}{{q: What is a percentile? :: Percentile 99 is the value that leaves 99 % of the data below. The median is percentile 50 and the [[quartile|quartiles]] are 25, 50 and 75.}}</div></div>
+ </div>
+</section>
+<section id="eda-decisions" data-report="4.5" data-thread="Each thing seen in the data fixed a piece of the model that comes next.">
+ <div class="head"><h2>From each finding, a decision</h2><p>Each piece of the preparation of the model answers something seen in the data, and almost all were checked with an experiment.<span class="hint">Choose a decision on the left.</span></p></div>
+ <div class="layout" style="display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:14px">
+  <div class="panel"><div class="dec-list" id="dec-l"></div></div>
+  <div class="panel"><h3 id="dec-t"></h3><div class="dec-d" id="dec-d"></div></div>
+ </div>
+</section>
+<section id="tsne" data-report="5" data-thread="One last look before modeling: do similar homes ask similar prices? If so, a model can learn it.">
+ <div class="head"><h2>A map of similar homes</h2><p>Each point is a home; those with similar features end up close. The price does not enter the computation: it only gives the color.<span class="hint">Change the perplexity and the color, and hover the points. The map is computed with the sample.</span></p></div>
+ <div class="layout wide">
+  <div class="panel"><div id="ts-o" style="display:flex;gap:14px;flex-wrap:wrap"></div><div class="g" data-v="tsne"></div><p class="step" id="ts-p"></p></div>
+  <div class="col">
+   <div class="panel grow scroll"><h3>What the code does, in four steps</h3><ol><li>Prepares the 23 columns like the model, without the price of the neighbors: logarithm of the areas, [[impute|median and flag]] in what is missing, [[onehot|one-hot]] in sector and type.</li><li>[[scale|Scales]] each column, because t-SNE measures distances.</li><li>Computes the two-dimensional map three times, with perplexity 5, 30 and 50.</li><li>Paints each point by the [[quartile|quartile]] of its price.</li></ol></div>
+   <div class="questions"><button data-code="26"></button>{{q: What is the perplexity? :: Roughly, how many neighbors each point takes into account when placing itself. With 5 the map breaks into small groups; with 30 and 50 the structure settles. The three are shown because the drawing depends on it.}}{{q: What does the map not say? :: The distance between islands, their size and the axes mean nothing: t-SNE keeps near neighbors, not large distances. It does not measure how well a model predicts either.}}{{q: Does the model use this map? :: No. No column of the model comes from t-SNE: it is only to look at the data before modeling.}}{{q: Why does the price of the neighbors not enter? :: Because it is made with prices. The map asks whether the features alone order the price.}}</div></div>
+ </div>
+</section>

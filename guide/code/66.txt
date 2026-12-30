@@ -1,0 +1,7 @@
+the learning curve
+@ 1-2 Five partitions that never split a project
+@ 3-6 The curve of each model
+It trains with 8 sizes, from 10 % to 100 %, and measures in training and validation.
+p: learning_curve(...) :: The scikit-learn tool that repeats the training at each size.
+@ 7-15 Draw and report
+The shaded band is one deviation across the five partitions.

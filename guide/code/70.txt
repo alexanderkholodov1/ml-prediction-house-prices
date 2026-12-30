@@ -1,0 +1,7 @@
+the differences in a figure
+@ 1 The difference partition by partition
+XGBoost minus Random Forest: negative means XGBoost wins.
+@ 2-4 One box per model
+@ 5-8 The histogram of the differences
+p: panels[1].axvline(0) :: The line where both are equal.
+@ 9-10 Show and keep the figure

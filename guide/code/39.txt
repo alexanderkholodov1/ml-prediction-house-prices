@@ -1,0 +1,12 @@
+the four stages in one figure
+@ 3 The sophisticated model
+It reads the 100 errors of E30 and averages them.
+@ 4-12 The figures of the experiment log
+A dictionary: one entry per stage, and inside each, the name of the attempt and its MAPE.
+p: {...} :: A dictionary: pairs of name and value.
+@ 13-21 Four panels of bars
+p: plt.subplots(1, 4, ...) :: Four drawing spaces in one row.
+p: zip(...) :: Walks the panels and the stages at once.
+p: panel.barh :: Horizontal bars.
+p: invert_yaxis() :: The first entry goes on top.
+@ 22-23 Show and note

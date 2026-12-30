@@ -1,0 +1,6 @@
+=== curve | Learning curve | [Ll]earning curve
+c: The error of a model as it is given more data to train with.
+p: It shows whether more data would help.
+=== bias | Bias and variance | \b[Bb]ias\b
+c: Bias is the error of a model that is too simple; variance, of one that depends too much on the data it saw.
+p: Trees memorize: little bias, much variance.

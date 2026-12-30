@@ -1,0 +1,28 @@
+the check
+@ 1 A new step, untrained
+It creates an object of the class with k = 10.
+@ 2 The variable with the original prices
+It computes the neighbors' price per m² for the {{=n}} homes and stores only that column.
+h: <code>before</code>, one value per home. Those without coordinates are NaN.
+@ 3-4 The home of the experiment is chosen
+The one with the lowest price per m² among those with coordinates: raising its price is sure to move the median of some home.
+p: (y / area) :: Price per square meter of every home, looked at only for this check.
+p: .where(X['latitude'].notna()) :: Keeps the value where there is a latitude and leaves NaN elsewhere.
+p: np.nanargmin :: The position of the smallest value, ignoring NaN.
+h: It is home {{=x100}}, an invented {{=x100_type}} of USD {{=x100_price}}.
+@ 5 A copy of the price
+Without <code>.copy()</code>, changing one would change the original too.
+@ 6 Its price is multiplied by 100
+<code>*=</code> multiplies and stores in the same place.
+h: From USD {{=x100_price}} to {{=x100_big}}, only in the copy.
+@ 7 Everything is computed again
+The same step, now with the altered price.
+@ 8 Did its own variable change?
+It compares before and after for that home.
+h: It prints <b>False</b>: its price does not enter its own variable.
+@ 9 And the others?
+p: .fillna(0) :: In Python, NaN is different from NaN. Without replacing it, the empty ones would seem to have changed.
+h: A column of yes and no, one per home.
+@ 10 How many changed
+Adding yes and no counts the yes.
+h: It prints <b>{{=x100_changed}}</b>: homes that have it among their 10 neighbors and whose median moved.

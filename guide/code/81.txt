@@ -1,0 +1,13 @@
+the final evaluation
+@ 2-5 Open the test set
+Only now is it read, and it checks that no project is in both sets.
+p: assert not set(...) & set(...) :: Stops if a group is on both sides.
+@ 7-8 Train with everything and predict
+@ 9-10 The baseline and the interval
+p: inside :: True when the real price falls in the range.
+@ 12-14 The table
+@ 16-23 How much would the figures change
+It draws whole projects with repetition 4 000 times and computes the metrics each time.
+p: rng.integers(...) :: Random positions, with repetition: a bootstrap.
+p: .quantile([0.025, 0.975]) :: The limits that leave 95 % inside.
+@ 25-27 Report

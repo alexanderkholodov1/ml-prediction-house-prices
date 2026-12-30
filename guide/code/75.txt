@@ -1,0 +1,10 @@
+the interval of the predictions
+@ 1 An empty column
+@ 2-3 Predict every training home without having seen it
+With the first repetition of the partitions each home is in validation exactly once.
+@ 4 The error in logarithm
+p: np.abs(np.log(y / out_of_fold)) :: Distance between real and predicted, on the log scale.
+@ 5 The 80 % quantile
+p: np.quantile(error_log, 0.8) :: The value that leaves 80 % of the errors below.
+@ 6-7 Turn it into percentages
+h: q is used as prediction × e^±q.

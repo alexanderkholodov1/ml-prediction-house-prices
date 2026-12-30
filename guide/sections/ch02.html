@@ -1,0 +1,35 @@
+<section id="collection" data-report="2" data-thread="With the problem defined, the next step is examples: real homes with their price.">
+ <div class="head"><h2>How the listings were collected</h2><p>A program opens the same pages a person would and copies the data into a table, in passes. The program is not published, and the three portals are called A, B and C.<span class="hint">Move with the arrows to see each pass. Hover a search to see what it holds.</span></p></div>
+ <div class="layout wide">
+  <div class="panel"><div class="g" data-v="passes"></div><p class="step" id="pass-p"></p></div>
+  <div class="col">
+   <div class="panel grow"><h3>The 28 searches on portal A <small>sector × type × bedrooms</small></h3><div class="g" data-v="searches"></div>
+    <p class="m small">Each search is a fixed address of the portal. Its [[robots|robots.txt]] allows its pages 1 to 5, about 150 listings.</p></div>
+   <div class="panel red fixed"><h3>By lowest price</h3><p>Six searches had more than 150 listings and were cut at page 5. They were walked again ordered from lowest to highest price, the only order that goes through an allowed address, and brought <b>411 new listings</b>, all from the cheapest part of those searches.</p></div>
+   <div class="questions">{{q: Why split into 28 searches? :: A single search, “houses in Cumbayá”, has hundreds of listings and would be cut at 150. Splitting it by number of bedrooms gives small searches that almost fit in 5 pages. There are 3 sectors × 2 types × 5 bedroom options = 30; two do not exist on the portal.}}{{q: What bias does this leave? :: The 411 new ones are the cheapest of the six large searches. The middle and upper range of those searches stays out of reach, because ordering by highest price is not allowed by robots.txt.}}{{q: What rules does the program follow? :: One request at a time, with a 5 second pause, respecting robots.txt on every address. No login, no solving of [[captcha|CAPTCHAs]], no proxies. No names, phones or emails are collected as fields, and phones and emails are filtered out of the descriptions.}}{{q: Is scraping those portals allowed? :: The paths used are allowed by robots.txt. The terms of use of two of the portals restrict automated tools or reuse, so neither the listings nor the program are published.}}</div>
+  </div>
+ </div>
+</section>
+<section id="ad" data-report="2" data-thread="The passes read the same listing. This is what each one added.">
+ <div class="head"><h2>The same listing in each pass</h2><p>Each pass adds data to the same listing, and the full description says what the card does not.<span class="hint">An <b>invented</b> listing, written as real ones are. In red, what that pass added.</span></p></div>
+ <div class="layout wide">
+  <div class="panel"><div id="ad-t" class="scroll" style="flex:1"></div><div id="ad-r"></div></div>
+  <div class="col">
+   <div class="panel red fixed"><h3>Why the description mattered</h3><p>The card only says the total area. The land, the gated community, the garden and the study appear only in the text written by the advertiser.</p></div>
+   <div class="panel grow"><h3>What the third pass filled in <small>homes out of the {{@homes}} real ones</small></h3><div class="g" data-v="filled"></div></div>
+   <div class="questions">{{q: What is the exact location? :: Each listing page brings the coordinates of the pin of its map and whether the advertiser marked it as exact. Only exact ones inside the three sectors are used: {{@coordinates}} of the {{@homes}} homes have them.}}{{q: Do the data contradict each other? :: Yes, listings are written by people: there were {{@area_conflicts}} conflicts of areas between the portal and the text. The rule is that the field of the portal wins and the text only fills what is missing.}}</div>
+  </div>
+ </div>
+</section>
+<section id="portals" data-report="2" data-thread="At the start there were three portals. This is why everything that follows uses only portal A.">
+ <div class="head"><h2>Three portals at first, one at the end</h2><p>Portals B and C blocked the listing pages, so their homes came without coordinates, covered area or description.<span class="hint">Each square is 10 listing pages requested in the first pass, in the order they answered.</span></p></div>
+ <div class="layout wide">
+  <div class="panel"><div class="g" data-v="blocked"></div></div>
+  <div class="col">
+   <div class="panel grow scroll"><h3>What happened</h3><p>Portals B and C answered with verification pages or empty pages instead of the listing. They were not visited again.</p>
+   <p>Most of their homes lacked what helps the most to predict: coordinates, covered area, age and the full description.</p></div>
+   <div class="panel red fixed"><h3>Why only portal A stayed</h3><p>Adding portal B <b>raised</b> the error by 0.40 points and portal C did not change it (−0.01). More rows help if they come with the same quality. It was measured in experiment E24.</p></div>
+   <div class="questions">{{q: Doesn't a single source bias the model? :: It defines its scope: the model represents the homes published on portal A, mostly by agencies and developers.}}</div>
+  </div>
+ </div>
+</section>

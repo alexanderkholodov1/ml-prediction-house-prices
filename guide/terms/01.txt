@@ -1,0 +1,62 @@
+=== mape | MAPE | MAPE
+c: Mean absolute percentage error: on average, how far the prediction falls from the real price, as a percentage of it.
+f: MAPE = mean of |real − predicted| ÷ real × 100
+l: The error of each home is computed as a percentage of its own price, whether the model went over or fell short, and all are averaged. // Being a percentage, it puts a cheap home and an expensive one on the same scale.
+e: If a home costs USD 200 000 and the model says 180 000, its error is 20 000 ÷ 200 000 = 10 %.
+p: Every decision was taken with it: {{@cv_mape}} % in validation and {{@test_mape}} % on the test set.
+=== baseline | Baseline | [Bb]aseline
+c: The minimum reference: a prediction with no model, which any useful model has to beat.
+l: Here it always answers the median price of the training set, without looking at the home. It is scikit-learn's <code>DummyRegressor</code>.
+p: It has {{@baseline_mape}} % of error on the test set. The model brings it down to {{@test_mape}} %.
+=== regression | Supervised regression | [Rr]egression
+c: Learning to predict a number from examples in which that number is already known.
+l: <b>Supervised</b>: each example brings the right answer, the price. <b>Regression</b>: the answer is a number, not a category. If it were “expensive or cheap”, it would be classification.
+p: It learns from {{@train}} listings with their price and predicts the one of new homes.
+=== asking | Asking price | [Aa]sking price
+c: What the advertiser asks for, not what is finally paid.
+l: The closing price is usually lower, because it is negotiated, and in Ecuador it is not published systematically.
+p: It is the target variable, <code>price_usd</code>. The result is not an appraisal.
+=== mae | MAE | \bMAE\b
+c: Mean absolute error: on average, how many dollars the prediction falls from the real price.
+f: MAE = mean of |real − predicted|
+l: It is in dollars, so it is read directly, but expensive homes weigh more: 20 % of a million is 200 000 dollars.
+p: USD {{@cv_mae}} in validation and {{@test_mae}} on the test set.
+=== rmse | RMSE | \bRMSE\b
+c: Root mean squared error: an error in dollars that punishes large errors more.
+f: RMSE = √ mean of (real − predicted)²
+l: Squaring makes an error of 400 000 weigh 16 times more than one of 100 000. If the RMSE is much larger than the MAE, there are a few very large errors.
+p: USD {{@cv_rmse}} in validation and {{@test_rmse}} on the test set, about twice the MAE: a few expensive homes concentrate the large errors.
+=== r2 | R² | R²
+c: Which part of the variation of the prices the model explains. 1 is perfect and 0 is the same as always answering the average.
+f: R² = 1 − sum of (real − predicted)² ÷ sum of (real − average)²
+l: It compares the errors of the model with those of always answering the average price. It is negative when the model is worse than that average. // It depends on how much the prices of the group vary: with more variation, the same error gives a higher R².
+p: {{@cv_r2}} in validation and {{@test_r2}} on the test set. The baseline is negative because it answers the median, not the average.
+=== training | Training, validation and test | [Vv]alidation\b|[Tt]raining set
+c: Three uses of the data: some to learn from, some to decide with and the last to check at the end.
+l: <b>Training</b>: the model sees the features and the price. <b>Validation</b>: homes set aside from training to compare options. <b>Test</b>: homes that take no part in any decision. // The error on what the model has already seen is always smaller, as in an exam with known answers.
+p: {{@train}} homes to train and validate, {{@test}} for the test.
+=== model | Model |
+c: A function learned from examples: the features of a home go in and an estimate of its price comes out.
+p: The delivered model is an XGBoost inside a pipeline.
+=== dataset | Dataset | [Dd]ataset
+c: The table of data one works with: one row per home and one column per feature.
+p: {{@homes}} rows, built from listings.
+=== predictor | Predictor | [Pp]redictor
+c: A column the model may look at to estimate the price. Also called variable or feature.
+p: 23 predictors go in, plus 3 columns that only serve to find the neighbors.
+=== notebook | Notebook | [Nn]otebook
+c: A document that mixes text, code and results, split in cells that run in order.
+l: The file ends in <code>.ipynb</code> and opens in Jupyter. Each code cell sees the variables created by the ones before: that is its memory.
+p: The report of this project is a notebook; the code this guide shows comes from it.
+=== seed | Seed | \b[Ss]eed
+c: A number that fixes chance: with the same seed, the draws always come out the same.
+l: A computer makes numbers that look random from an initial number. Repeating it repeats the whole sequence, so another person gets the same result. // The value has no meaning.
+p: <code>SEED = 42</code> in the split, the models and the partitions.
+=== library | Library | [Ll]ibrary
+c: Code already written by other people, imported so as not to write it again.
+p: pandas for tables, NumPy for numbers, scikit-learn and XGBoost for models, Optuna for the search.
+=== sklearn | scikit-learn | scikit-learn
+c: The standard Python library for machine learning: models, data preparation, validation and metrics.
+l: All its pieces share the same verbs: <code>fit</code> learns from the data, <code>transform</code> converts them and <code>predict</code> predicts.
+=== pandas | pandas | \bpandas\b
+c: Python library to work with tables. A table is a <code>DataFrame</code> and a column is a <code>Series</code>.

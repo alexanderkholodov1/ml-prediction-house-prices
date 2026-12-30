@@ -1,0 +1,18 @@
+=== wilcoxon | Wilcoxon test | Wilcoxon
+c: A test for two paired measurements that uses the ranks of their differences, so it does not assume a bell shape.
+p: Signed-rank test.
+=== h0 | Null hypothesis | \bH₀
+c: The statement that there is no difference, which the test tries to reject.
+p: If the p-value is small, it is rejected.
+=== nadeau | Nadeau–Bengio correction | Nadeau
+c: A correction of the t test for cross-validation, where the training sets overlap and the variance comes out too small.
+p: It adds the ratio between validating and training to the variance.
+=== permutation | Permutation importance | [Pp]ermutation
+c: Shuffle one column and measure how much the error rises: what the model loses without it.
+p: Measured on the test set, 10 repetitions.
+=== conformal | Conformal interval | [Cc]onformal
+c: A range built from the errors the model made on homes it had not seen: its width contains the chosen share of them.
+p: Here 80 %.
+=== stratify | Stratification | [Ss]tratif
+c: Splitting so that both parts keep the same proportions of types and price ranges.
+p: A next step for another version.

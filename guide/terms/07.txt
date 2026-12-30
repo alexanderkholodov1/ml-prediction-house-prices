@@ -1,0 +1,15 @@
+=== overfit | Overfitting | [Oo]verfit
+c: When a model memorizes details of the training homes that do not repeat in new ones.
+p: It shows as a low error on what it saw and a high one on what it did not.
+=== forest | Random Forest | Random Forest
+c: Many deep decision trees, each trained with a different sample, whose answers are averaged.
+p: 500 trees; the model compared against.
+=== bagging | Bagging | [Bb]agging
+c: Training many models on samples drawn with repetition and averaging them.
+p: Averaging reduces how much the answer varies.
+=== boosting | Gradient boosting | [Gg]radient [Bb]oosting
+c: Trees added one after another, each correcting what the previous ones still get wrong.
+p: XGBoost is one implementation: the delivered model.
+=== regularization | Regularization | [Rr]egularization
+c: A brake that keeps a model from fitting loose cases too closely.
+p: In XGBoost, reg_lambda and min_child_weight.

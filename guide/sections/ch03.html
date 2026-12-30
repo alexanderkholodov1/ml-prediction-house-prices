@@ -1,0 +1,27 @@
+<section id="funnel" data-report="3" data-thread="The listings bring repeats, rentals and impossible prices. The first decision is which rows stay.">
+ <div class="head"><h2>From {{@cards}} cards to {{@homes}} homes</h2><p>Each cleaning rule removes or adds rows for a written reason and is counted in a log. These are the real counts.<span class="hint">Click a step to see what it did.</span></p></div>
+ <div class="layout wide">
+  <div class="panel"><div class="g" data-v="funnel"></div><p class="step" id="fun-p" style="min-height:4.4em"></p></div>
+  <div class="col"><div data-cell="8" class="grow"></div>
+  <div class="questions">{{q: What does opening a project mean? :: A builder publishes a new building or development as <b>a single listing</b> with a “from” price. Its page lists each unit on sale with its own price, area and bedrooms. The project row is removed and each unit enters as one more home, flagged with <code>is_project_unit = 1</code>.}}{{q: Was the price used for cleaning? :: Only to decide the scope: less than USD 15 000 reveals a rental, and a listing whose text gives another price is excluded. Areas are never corrected by looking at the price.}}{{q: Where do the rules come from? :: From reading the listings and reviewing the worst errors of earlier models. They are applied to every home alike, before setting the test set aside.}}</div></div>
+ </div>
+</section>
+<section id="description" data-report="3" data-thread="The right rows remain. Now more columns are taken from the text the advertiser wrote.">
+ <div class="head"><h2>The text of the listing becomes columns</h2><p>Hand-written rules look for patterns in the description and turn them into numbers; 14 keywords enter the model.<span class="hint">Move with the arrows: each step applies a rule of <code>src/description.py</code>. The listing is <b>invented</b> and in Spanish, as the real ones.</span></p></div>
+ <div class="layout two">
+  <div class="panel"><h3>Description of an invented house</h3><div id="des-t" class="scroll" lang="es" style="font-size:17px;line-height:1.75;flex:1"></div><p class="step" id="des-p"></p><div id="des-r"></div></div>
+  <div class="col"><div class="panel grow scroll"><h3>Columns that come out and whether they enter the model</h3><table id="des-c"></table></div>
+   <div class="panel blue fixed"><h3>What enters the model</h3><p>The 14 keywords <b>enter</b>, as columns of 0 or 1: they lowered the error by 0.67 points (E20). The covered area and parking spaces of the text only fill gaps of the portal. The land area, the garden and the floors <b>stay out</b>: they did not help (−0.04 points).</p></div>
+   <div class="questions">{{q: How well does it read? :: In 40 descriptions reviewed by hand, which were not used to write the rules, areas were right in 37 and built area in 38.}}{{q: Why rules and not a language model? :: They can be reproduced and explained one by one. Representing the full text with [[tfidf|TF-IDF and SVD]] was also tried: the error rose by 0.27 points, so it is not used.}}{{q: What is a regular expression? :: A text pattern. For example, “a number followed by m2 and the word terreno (land)”. The program looks for that pattern in every description.}}{{q: And if the text gives another area? :: If the one of the portal is impossible and the one of the text is plausible, the text wins. If both are plausible, the portal stays, because the text usually names only a part.}}</div></div>
+ </div>
+</section>
+<section id="columns" data-report="3" data-thread="With the fields of the listing and the words of the text, this is the row of each home.">
+ <div class="head"><h2>The columns the model receives</h2><p>Each home reaches the model as a single row of 23 predictors: 9 fields of the listing and 14 keywords of the description.<span class="hint">The row is the one of home {{=focus}}, invented, which the rest of the guide follows. Hover a cell.</span></p></div>
+ <div class="layout" style="display:flex;flex-direction:column;gap:12px">
+  <div class="panel" style="flex:none"><h3>The row of home {{=focus}} <small>9 of the listing + 14 of the description = 23 [[predictor|predictors]]</small></h3><div id="col-row"></div></div>
+  <div class="layout" style="flex:1;min-height:0;padding:0;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)">
+   <div class="panel scroll"><table id="col-a"></table></div>
+   <div class="col"><div class="panel grow scroll"><h3>Columns that are not predictors</h3><table><tr><td><code>latitude</code>, <code>longitude</code></td><td>only serve to find the neighbors</td></tr><tr><td><code>group_id</code></td><td>project the row belongs to</td></tr><tr class="hl"><td><code>price_usd</code></td><td>the target: what has to be predicted, in dollars</td></tr></table></div>
+    <div class="questions">{{q: Is a missing value a 0? :: No. It is kept as [[nan|NaN]]. Zero parking spaces is a value; NaN means the listing does not say. In [>prep-cols] it is filled with the median and a column is added that says it was missing.}}{{q: Why is the land area not there? :: Most homes lack it, because the portal does not publish it in a field. Adding the areas of the text did not lower the error (E20).}}</div></div>
+  </div></div>
+</section>

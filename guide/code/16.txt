@@ -1,0 +1,13 @@
+areas and keywords
+@ 1-5 Two scatter plots
+One for each area, against the price, with both axes on a logarithmic scale.
+p: zip(ax, AREAS) :: Walks the two spaces and the two columns at once.
+p: alpha=0.4, s=12 :: Transparent and small points, to see where they pile up.
+h: Points almost on a straight line: the relation is strong.
+@ 7-11 Compare with and without each word
+For each keyword it computes two numbers and builds a table: what percentage mentions it and the ratio of median prices. Above 1: the homes that mention it ask more.
+p: 100 * df[c].mean() :: The keyword is 0 or 1: its average is the proportion that mentions it.
+p: df.loc[df[c] == 1, 'price_usd'].median() :: Keeps the ones that mention it and takes the median price.
+p: .T.sort_values(...) :: Turns the table and sorts it from largest to smallest.
+@ 12 Show the table with two decimals
+The last line of a cell is shown by itself, without <code>print</code>.

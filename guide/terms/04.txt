@@ -1,0 +1,12 @@
+=== group | Group | [Gg]roup_id
+c: A code shared by the units of one project and by near-identical homes, so that they are never split.
+p: <code>group_id</code>. The test split and every partition respect it.
+=== fold | Partition | [Pp]artition
+c: One of the cuts of the training data: a part to learn from and a part to measure with.
+p: 10 parts, repeated 10 times: 100 partitions.
+=== paired | Paired results | [Pp]aired
+c: Two models measured on exactly the same partitions, so their errors can be subtracted one by one.
+p: The comparison of XGBoost and Random Forest is paired.
+=== hyper | Hyperparameter | [Hh]yperparameter
+c: A setting chosen before training, which the model does not learn by itself, such as the depth of the trees.
+p: Searched with Optuna and then fixed.

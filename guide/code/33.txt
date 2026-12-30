@@ -1,0 +1,93 @@
+the class NeighborsPriceM2
+@ 1 A new step for the pipeline is defined
+A [[class|class]] is a mold to create objects. This one inherits two abilities from scikit-learn, so that it can go inside a [[pipeline|Pipeline]].
+p: BaseEstimator :: Gives the class its parameters in the scikit-learn style. Thanks to it, <code>clone()</code> can create untrained copies, one per partition.
+p: TransformerMixin :: Marks the class as a transformer: a step that receives a table and returns another.
+h: Nothing is computed yet. There is only the mold of a step that will add the column <code>neighbors_price_m2</code>.
+@ 3-4 The constructor stores k
+<code>__init__</code> runs when the object is created. <code>k=10</code> is the value if no other is given.
+p: self :: The object itself. What is stored in <code>self</code> is still alive when the function ends.
+h: The object remembers that it will use 10 neighbors.
+@ 31-32 Training: learning and describing at once
+It is what the pipeline calls when training. It chains two functions: <code>fit</code> learns from the {{=n}} homes and <code>_neighbors</code> computes the variable.
+p: exclude_own_group=True :: The key against [[leakage]]: each home is described without itself and without the units of its project.
+p: y=None :: Default value required by the scikit-learn convention. When training, the pipeline does hand over <code>y</code>.
+h: Two calls follow: first <code>fit</code>, then <code>_neighbors</code>.
+@ 6 fit receives the characteristics and the price
+<code>X</code> is the table of characteristics and <code>y</code>, the price. It arrives already as a [[log|logarithm]], because the pipeline lives inside [[ttr]].
+h: {{=n}} rows and {{=cols}} columns come in.
+hide: self.k
+@ 7 Which area to use for each home
+It takes the covered area and, if it is missing, the total one.
+p: X['area_covered_m2'] :: Picks one column of the table.
+p: .fillna(X['area_m2']) :: Fills in each [[nan|NaN]] with the value of the other column in the same row.
+p: .to_numpy(float) :: Turns the column into an array of decimals, faster to compute with.
+h: Home {{=no_covered}} had no covered area (NaN) and is left with {{=no_covered_area}}, its total area.
+@ 8 The coordinates, in an array
+The double brackets ask for several columns at once.
+h: An array of {{=n}} × 2: latitude in column 0 and longitude in column 1.
+@ 9 Who can be a neighbor
+A home is useful if it has coordinates and a valid area.
+p: np.isnan(coord[:, 0]) :: <code>[:, 0]</code> is “every row, column 0”. <code>isnan</code> answers yes or no to “is the latitude missing?”.
+p: ~ :: Turns yes into no: from “missing” to “not missing”.
+p: & :: Requires both conditions.
+h: A mask of yes and no, one per home. {{=located}} pass.
+@ 10 Price per m², computed with a subtraction
+In logarithms, dividing is subtracting: log(price ÷ area) = log(price) − log(area).
+p: [ok] :: Keeps only the rows where the mask says yes.
+p: price_m2_ :: The final underscore is a scikit-learn custom: “this was learned from the data”.
+h: {{=located}} values. The first, {{=p1_log}}, is e<sup>{{=p1_log}}</sup> = USD {{=p1}} per m².
+@ 11 The project of each neighbor
+It stores the group of the same homes, in the same order, to recognize later those of the same project.
+@ 12 The search tree is built
+[[balltree|BallTree]] arranges the points in nested balls to find the closest ones without measuring every distance.
+p: np.radians(coord[ok]) :: From degrees to radians, the unit the formula asks for.
+p: metric='haversine' :: The distance over the surface of the Earth. See [[haversine]].
+h: Learning ends here: prices per m², groups and tree stay in the object.
+@ 13 fit returns the object itself
+It is the convention that allows chaining <code>self.fit(X, y)._neighbors(…)</code>.
+@ 15 Now the variable is computed
+<code>_neighbors</code> is used for training and for predicting. Only <code>exclude_own_group</code> changes. The first underscore warns that it is internal.
+hide: self.k, self.price_m2_, self.groups_, self.tree_, X
+@ 16 Coordinates of the homes to describe
+As in <code>fit</code>, but <code>X</code> can be another table: that of validation or that of the test.
+@ 17 An empty column for the result
+<code>np.full</code> creates an array filled with one value, here NaN.
+h: {{=n}} gaps. What cannot be computed will stay as NaN.
+@ 18 Positions of those with coordinates
+<code>np.flatnonzero</code> returns the positions where the condition says yes.
+h: {{=with_coord}} positions. The other {{=no_coord}} are not searched.
+@ 20 18 candidates are requested per home
+<code>query</code> asks the tree and returns distances and positions, from the closest to the farthest.
+p: _, indices :: It returns two things. The first, the distances, is not needed and goes to <code>_</code>.
+p: k=self.k + 8 :: 10 + 8 = 18. The 8 extra ones replace those that will be removed for being of the same project.
+h: A table of {{=with_coord}} × 18: each row, the 18 candidates of one home.
+@ 21 Home by home
+<code>zip</code> pairs each position with its row of candidates. Here is the turn of <b>home {{=focus}}</b>.
+h: 18 candidates, and among them, itself.
+hide: values
+@ 22-23 Itself and its project, out
+It goes through the candidates and keeps those of another group.
+p: [c for c in candidates if …] :: List comprehension: builds a new list with the elements that meet the condition.
+p: .iloc[row] :: Picks by position.
+h: Of 18, {{=left}} remain: home {{=focus}} itself and {{=siblings}} units of its project leave.
+@ 24 Is anyone left?
+An empty list counts as “no”. If all of them were of its project, the value stays as NaN and the [[impute|imputer]] will fill it in.
+h: For home {{=focus}}, {{=left}} remain, so it goes on.
+@ 25 The median of the first 10
+p: candidates[:self.k] :: The first 10. As they come sorted, they are the 10 closest.
+p: np.median :: The [[median]]: the value in the middle. A very expensive neighbor does not move it.
+h: Position {{=focus}} goes from NaN to {{=focus_log}}, which is USD {{=focus_m2}} per m².
+@ 26 The table comes out with one more column
+p: .drop(columns='group_id') :: Removes the group: it did its job and is not a characteristic.
+p: .assign(neighbors_price_m2=values) :: Adds the new column.
+h: {{=cols}} columns come in and {{=cols}} go out: <code>group_id</code> left and <code>neighbors_price_m2</code> arrived.
+hide: row, candidates
+@ 28-29 Validation and test: another door
+When predicting, the pipeline calls <code>transform</code>. The neighbors come from the tree built with the training homes, and nothing has to be excluded: the new home is not in it.
+h: In the first partition, the tree has {{=fold_located}} training homes and describes the {{=validation}} of validation.
+hide: self.k, self.groups_, self.tree_, X
+@ 34-35 The names of the columns that come out
+So that the filter can say later which columns it let through.
+h: It returns the list without <code>group_id</code> and with <code>neighbors_price_m2</code> at the end.
+hide: self.k, self.price_m2_, self.groups_, self.tree_, c

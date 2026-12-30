@@ -1,0 +1,6 @@
+each setting against the error
+@ 1-5 One row of charts per model
+p: plot_slice(study) :: For each setting, the value tried against the error obtained.
+p: np.atleast_1d :: Makes sure there is a list of panels even if there is only one.
+@ 6 Restore the style
+Optuna changes the look of the figures; this leaves it as before.

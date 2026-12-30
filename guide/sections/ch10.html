@@ -1,0 +1,37 @@
+<section id="limit" data-report="10" data-thread="Why does it not go lower? Homes that are almost equal in the listing are compared.">
+ <div class="head"><h2>What the listing does not say</h2><p>Homes almost equal in their listings, from different projects, publish prices with a median difference of 23 %. Part of what sets them apart may be what no listing says. It is a rough reference, not a limit: the pairs leave out location, age and keywords, which the model does use.<span class="hint">The histogram is real; the pair on the right is invented.</span></p></div>
+ <div class="layout two">
+  <div class="panel"><h3>Price difference in 2 308 pairs of similar homes</h3><div class="g" data-v="pairs"></div></div>
+  <div class="col">
+   <div class="panel fixed" id="pair-card"></div>
+   <div data-cell="94" class="grow"></div>
+   <div class="questions"><button class="more" data-card="target">Why the error is near 20 %</button>{{q: How does 23 % between two homes compare with the model? :: 23 % is the difference between two prices, and both deviate. The deviation of each one is about 23 ÷ √2 ≈ 16 %, close to the median error of the model: 17 % on the test.}}{{q: Would another algorithm get there? :: Very different families ended between 17 and 21 % of error, except nearest neighbors, and the three boosting implementations miss on the same homes.}}{{q: Is it an exact proof? :: No. It is a rough reference: the model has more columns than those five, and the areas match within 10 m², not exactly.}}</div></div>
+ </div>
+</section>
+<section id="learning" data-report="7.2" data-thread="Similar homes ask different prices. Are listings also missing? Somewhat.">
+ <div class="head"><h2>More homes, less error</h2><p>The validation error keeps going down as homes are added: with more listings the model would improve, and today it memorizes part of what it sees.<span class="hint">Each point is the same model trained with more homes. Real results; change the model above.</span></p></div>
+ <div class="layout two">
+  <div class="panel"><div id="lc-o"></div><div class="g" data-v="learning-curve"></div><p class="step" id="lc-p"></p></div>
+  <div class="col">
+   <div class="panel fixed reading"><h3>How to read a [[curve|learning curve]]</h3><p>It trains with 10 %, 20 % and so on up to 100 % of the homes of each partition, and the error is measured in two places: in the homes it learned from, the lower curve, and in those it never saw, the upper one.</p></div>
+   <div class="panel fixed"><h3>[[bias|Bias and variance]]</h3><table><tr><td><b>High bias</b></td><td>A model that is too simple. Both curves end high and together. More data does not help.</td></tr><tr class="hl"><td><b>High variance</b></td><td>It memorizes. Training stays far below validation, and validation goes down with more data. This is the case here.</td></tr></table></div>
+   <div data-cell="66" class="grow"></div>
+   <div class="questions">{{q: Which data would be worth adding? :: Repeating the extraction of the main portal every month: it adds complete homes and shows how prices change. It looks more useful than adding other portals: Portal B made the model worse and Portal C changed nothing measurable.}}{{q: Does this contradict that more information per home is needed? :: They are two effects. More homes lower the error little by little: the last step of the curve is a few tenths. More information per home could lower it further.}}{{q: So does the model overfit? :: There is a gap, the usual one in tree models. What matters is the validation curve, which goes down and does not flatten yet. Slowing it down more was tried in stage 1 and did not improve it.}}{{q: Why does the training error rise? :: Memorizing 114 homes is easy; 1 146, not so much. That it rises and approaches validation is a good sign.}}</div></div>
+ </div>
+</section>
+<section id="listing-errors" data-report="3" data-thread="Besides what is missing, there are data that are badly published.">
+ <div class="head"><h2>A listing can contradict itself</h2><p>Each advertiser writes the data. Some fields do not agree with their own text, and the cleaning can only fix what is impossible.</p></div>
+ <div class="layout two"><div class="panel"><h3>What the cleaning found in the areas <small>real counts</small></h3><div class="g" data-v="area-errors"></div></div>
+ <div class="col case">
+  <div class="panel grow"><h3>Reason</h3><p>Each agency fills the fields its own way. Some put the total area where the covered one goes, and there are listings that say “brand new” in the field while the text gives another age.</p></div>
+  <div class="panel grow"><h3>Effect</h3><p>The area is the variable the model uses most: if it is wrong, so is the prediction. Impossible values are corrected or removed. Credible but wrong ones are not detected.</p></div>
+  <div class="panel blue grow"><h3>How it improves</h3><p>Comparing more fields with the text and the photos, and marking the disagreement as a column. The price never decides which area is right: that would be leakage.</p></div></div></div>
+</section>
+<section id="scope" data-report="10" data-thread="With all of the above, this is what the model can say and what it cannot.">
+ <div class="head"><h2>What the model is for and how far it goes</h2><p>The model describes homes for sale published on Portal A in two weeks of 2026. Each level of the funnel leaves something out.<span class="hint">Click each level to see its effect on the prediction.</span></p></div>
+ <div class="layout half">
+  <div class="panel"><h3>From all sales to this dataset</h3><div class="g" data-v="reach"></div></div>
+  <div class="col"><div class="panel grow scroll" id="reach-d"></div>
+   <div class="row static"><div class="panel blue"><h3>It serves to</h3><p>Place the range of asking price of a house or apartment in the three sectors, and detect listings out of range.</p></div><div class="panel red"><h3>It does not replace</h3><p>An appraisal. Nor does it cover other sectors, land, rentals or the final closing price.</p></div></div></div>
+ </div>
+</section>

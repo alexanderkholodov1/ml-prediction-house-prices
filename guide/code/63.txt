@@ -1,0 +1,11 @@
+which columns pass
+@ 2-3 Train with all the training data
+p: clone(...) :: Copies the model without what it learned, to start from zero.
+p: .regressor_.named_steps :: Opens the trained chain, to look inside each step.
+@ 4-6 Read the filter
+The names of the columns, their F score and whether they pass.
+p: scores_ :: The F of each column.
+p: get_support() :: Yes or no for each column: whether it passes.
+@ 7 Count and list the dropped ones
+@ 8 The ten best
+The last line shows the ten columns with the highest F.

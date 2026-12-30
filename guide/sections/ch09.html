@@ -1,0 +1,47 @@
+<section id="test" data-report="9" data-thread="Model chosen and advantage shown. Only now are the homes set aside in chapter 4 opened.">
+ <div class="head"><h2>The final evaluation, on {{@test}} homes set aside</h2><p>On {{@test}} homes it never saw, the model errs on average {{@test_mape}} %. Always saying the median would give {{@baseline_mape}} %.<span class="hint">The table is the real result. The chart shows the invented test homes of the sample; filter it.</span></p></div>
+ <div class="layout two">
+  <div class="panel"><div id="te-o"></div><div class="g" data-v="hits"></div><p class="step" id="te-p"></p></div>
+  <div class="col">
+   <div class="panel fixed" style="overflow-x:auto"><table id="te-t"></table></div>
+   <div data-cell="81" class="grow"></div>
+   <div class="questions"><button class="more" data-card="sophisticated-test">And the sophisticated model on the test?</button>{{q: Why does the error rise from validation to test? :: The test has more houses and more expensive homes, which are harder, and with {{@test}} homes the figure also varies. It is measured in [>composition].}}{{q: How does the error rise and also R²? :: R² compares with the variation of the prices. In the test the prices vary more, so the same error weighs less in that computation.}}{{q: A negative R²? :: The baseline always says the median of training. Predicting the average of the test would be better than that, so it falls below 0.}}{{q: Did the model change after the test? :: No. The test measures the model and decides nothing.}}</div></div>
+ </div>
+</section>
+<section id="segments" data-report="9" data-thread="The error is an average. Inside there are easy groups and hard groups.">
+ <div class="head"><h2>In which homes it errs more</h2><p>The model misses most in homes above USD 410 000. In every group the mean is above the median: a few large errors raise it.</p></div>
+ <div class="layout two">
+  <div class="panel"><h3>Relative error on the test <small><b class="r">median</b> and <b class="a">mean</b> · real</small></h3><div class="g" data-v="segments-chart"></div></div>
+  <div class="col"><div class="panel" style="flex:.8 1 0"><h3>Log residual <small>invented test homes of the sample</small></h3><div class="g" data-v="residual"></div></div>
+   <div data-cell="82" class="grow"></div>
+   <div class="questions">{{q: Why does it miss more in expensive homes? :: There are fewer similar ones to learn from, and their price depends on finishes, view and land, which the listing hardly says. A tree answers with typical prices of similar homes, so the extremes are pulled to the center.}}{{q: What is a residual? :: What was left or missing: real price minus predicted. In logarithm, 0 is a hit, positive means the model fell short.}}{{q: Is Puembo the easiest? :: It has the lowest error, but with 29 homes. A few would change the figure.}}</div></div>
+ </div>
+</section>
+<section id="composition" data-report="9" data-thread="Validation gave one error and the test another. This is one of the reasons.">
+ <div class="head"><h2>Why the test is more demanding</h2><p>The test got more expensive houses than usual. In 2 000 random splits, only about 1 in 100 reaches its 33.9 % of expensive homes.<span class="hint">Hover the bars. Real results.</span></p></div>
+ <div class="layout two">
+  <div class="panel"><h3>Expensive homes in each simulated test <small>above the training 75th percentile</small></h3><div class="g" data-v="simulation"></div><p class="step" id="sim-p"></p></div>
+  <div class="col">
+   <div class="panel fixed"><table id="cm-t"></table></div>
+   <div data-cell="84" class="grow"></div>
+   <div class="questions">{{q: What is the cause? :: The split of the previous version was kept. The projects with listings on both sides went to training, and they are cheaper apartments: more houses stayed in the test.}}{{q: Does the mix explain all the difference? :: Part. Validation errors weighted to the mix of the test give 18.4 %. The rest fits in what a test of this size varies by chance.}}{{q: How would it be done in another version? :: Splitting by group and keeping the same proportion of types and price ranges. It is called [[stratify|stratification]].}}</div></div>
+ </div>
+</section>
+<section id="importance" data-report="9.1" data-thread="After how much it errs, what it looks at to answer.">
+ <div class="head"><h2>Which variables the model uses</h2><p>The model leans above all on the areas. Shuffling the covered area raises the error by 27 points; shuffling the location, by about 1.<span class="hint">[[permutation|Permutation importance]] shuffles a column and measures how much the error worsens. The bars are real; play the example.</span></p></div>
+ <div class="layout two">
+  <div class="panel"><h3>How much the MAPE rises when each variable is shuffled <small>points, on the test</small></h3><div class="g" data-v="permutation-chart"></div></div>
+  <div class="col"><div class="panel" style="flex:1.12 1 0"><h3>How it is measured <small>three invented homes</small></h3><div class="g" data-v="shuffle"></div><p class="step" id="sh-p"></p></div>
+   <div data-cell="87" class="grow"></div>
+   <div class="questions">{{q: Why is the total area so high if the covered area is there? :: The two carry almost the same information. When one is shuffled, the other is still there, so each comes out smaller than what the pair adds.}}{{q: Is importance causation? :: No. It says how much the model leans on that column. It does not say how much the price would rise by adding a bathroom.}}{{q: Do bedrooms not matter? :: They come out near zero because area and bathrooms already carry that information.}}{{q: And the keywords? :: One by one they add less than 0.3 points. Together they lowered the error by 0.67 points in E20.}}{{q: Why latitude and longitude together? :: Apart they mean nothing: they are a single point. The model uses them through the neighbors.}}</div></div>
+ </div>
+</section>
+<section id="interval" data-report="8.1" data-thread="Since there is always error, each answer comes with a range.">
+ <div class="head"><h2>A range, not only a number</h2><p>Each prediction comes with a [[conformal|range]] from −23 % to +30 %. On the real test it contained the price in 75 % of the homes; the target was 80 %.<span class="hint">Move the slider to see the range of any prediction.</span></p></div>
+ <div class="layout two">
+  <div class="panel"><h3>The intervals of the invented test homes, from lowest to highest prediction</h3><div class="g" data-v="intervals"></div><p class="step" id="iv-p"></p></div>
+  <div class="col"><div class="panel fixed"><h3>Try it</h3><div class="g" data-v="one-range" style="flex:none;height:92px"></div><label class="slider"><span>The model says</span><input id="in-r" type="range" min="80000" max="1500000" step="10000" value="300000"><output id="in-o" style="min-width:110px"></output></label><p class="small">Each training home was predicted with a model that did not see it. 80 % of those errors, in logarithm, is below q = 0.263. Range: prediction × e<sup>±q</sup>.</p></div>
+   <div data-cell="75" class="grow"></div>
+   <div class="questions">{{q: Why is it not symmetric? :: The error is measured in logarithm. e^−0.263 = 0.77 and e^0.263 = 1.30: 23 % down and 30 % up.}}{{q: Is such a wide range of any use? :: It serves to place the price range of a home and to detect listings far outside it. Not to fix the exact price.}}{{q: Does it cover the same at every price? :: No. On the real test, it covered 89 % of the homes in the cheapest predicted quarter and 57 % in the most expensive one. A separate width per price level would fix most of it.}}</div></div>
+ </div>
+</section>

@@ -1,0 +1,18 @@
+the 100 partitions
+@ 1 An empty list
+The partitions will be kept here.
+@ 2-3 Repeat 10 times
+It creates a dealer in 10 parts that respects the groups.
+p: range(10) :: The numbers from 0 to 9.
+p: n_splits=10 :: Ten parts.
+p: shuffle=True :: Shuffles the groups before dealing. Without it the 10 repetitions would be equal.
+p: random_state=SEED + repetition :: Seeds from 42 to 51: a different and reproducible draw in each repetition.
+@ 4 Keep the 10 partitions of this round
+p: .split(X, y, groups=groups) :: Gives two lists of positions per partition: train and validate.
+p: += :: Adds to the end of the list.
+h: At the end, <code>FOLDS</code> has 100 pairs. It keeps positions, not copies of the data.
+@ 6-7 Check that no group is on both sides
+If one were, the notebook would stop here.
+p: set(...) :: A set, without repeats.
+p: & :: What two sets have in common. It must be empty.
+@ 8-9 Report the sizes

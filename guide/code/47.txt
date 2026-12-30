@@ -1,0 +1,8 @@
+weights and other portals
+@ 1 Read E23 and E24
+@ 2-4 The weights
+Each model with weights against itself without them.
+p: **paired(...) :: Adds the fields that the function returns.
+@ 5-7 The other portals
+Tuned XGBoost trained adding the homes of portals B and C, against portal A alone.
+@ 8-10 One table with everything

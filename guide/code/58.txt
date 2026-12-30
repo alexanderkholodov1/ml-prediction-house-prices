@@ -1,0 +1,7 @@
+reading the searches of Optuna
+@ 1-4 Open the two studies
+The search is not run again: the database it left is opened.
+p: optuna.load_study :: Loads all the attempts saved.
+@ 6-13 One point per attempt
+p: np.minimum.accumulate :: The best value seen so far at each attempt.
+@ 14-16 The best of each

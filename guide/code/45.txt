@@ -1,0 +1,13 @@
+the finalists on 100 partitions
+@ 1-4 A table of means
+For each model, the average of its 100 errors in four metrics.
+p: np.mean(v[...]) :: Average of the list.
+p: .T :: Turns the table: one model per row.
+@ 7-10 Each one against the best
+It chooses the lowest MAPE and subtracts it from the others, partition by partition.
+@ 11-16 Holm correction
+With several comparisons, each p is made more demanding.
+p: np.arange(len(p), 0, -1) :: The multipliers: from the number of comparisons down to 1.
+p: .cummax().clip(upper=1) :: Keeps them ordered and never above 1.
+@ 18-22 One box per candidate
+p: panel.boxplot :: A box with the middle half of the 100 errors, and its median.

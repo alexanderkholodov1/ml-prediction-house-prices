@@ -1,0 +1,9 @@
+correlations
+@ 1 Compute all the pairs
+p: ['price_usd', *AREAS, ...] :: The asterisk opens the list and puts its elements inside the other one.
+p: .corr(method='spearman') :: Correlation of each pair of columns using ranks.
+h: A table of 7 × 7, with 1 on the diagonal.
+@ 2-3 Draw it as a heat map
+p: annot=True, fmt='.2f' :: Writes the number inside each cell, with two decimals.
+p: vmin=-1, vmax=1 :: Fixes the color scale to the whole possible range.
+@ 4 Title and show

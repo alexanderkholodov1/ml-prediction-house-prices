@@ -1,0 +1,12 @@
+the metrics and the evaluation
+@ 1-6 Four metrics
+For a list of real prices and predictions.
+p: np.mean(np.abs(error) / actual) :: The MAPE: average of the error as a share of the real price.
+p: np.sqrt(np.mean(error ** 2)) :: The RMSE: squares weigh large errors more.
+@ 9-11 One partition
+It copies the model without training, trains it with one part and measures on the other.
+p: clone(model) :: A clean copy: nothing learned before.
+@ 14-15 The 100 partitions of each model
+p: Parallel(n_jobs=-1) :: Runs several partitions at once, one per core.
+@ 16-17 The averages
+One row per model, with the mean of its 100 results.

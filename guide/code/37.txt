@@ -1,0 +1,38 @@
+the build function and the three models
+@ 1 One function for all
+It receives a model and the percentage of columns that pass the filter, and returns the whole chain.
+p: percentile=70 :: Default value, if no other is given.
+@ 2-4 Prepare the areas
+First ln(1 + x), then the median where it is missing. Each preparation has a name, some steps and its columns.
+p: ColumnTransformer([...]) :: Applies to each group of columns its own preparation and joins the results.
+p: FunctionTransformer(np.log1p, ...) :: Turns a NumPy function into a step.
+p: feature_names_out='one-to-one' :: One column comes out for each one that enters, with the same name.
+p: SimpleImputer(strategy='median', add_indicator=True) :: [[impute]]: fills with the median of the training data and adds a column that marks where it was missing.
+@ 5-6 Prepare the numbers
+The lists NUMERIC and KEYWORDS plus the price per m² of the neighbors: median where missing, plus the flag. They take no logarithm because they are already on small scales or are 0 and 1.
+h: For the homes without valid neighbors, the median fills that gap.
+@ 7 Prepare the categories
+[[onehot]]: sector and type become 5 columns of 0 and 1.
+p: handle_unknown='ignore' :: If a category never seen arrives, it puts zeros instead of failing.
+p: min_frequency=5 :: A category with fewer than 5 cases is grouped as “infrequent”. It does not happen here.
+p: sparse_output=False :: Returns a normal table.
+@ 8 The rest is dropped
+The columns not listed do not pass. Latitude and longitude leave here.
+@ 9-10 Chain the four steps
+Neighbors, prepare, filter and model, in that order.
+p: SelectPercentile(f_regression, ...) :: [[filter]]: <code>f_regression</code> scores each column with the F statistic of a line against log(price); <code>SelectPercentile</code> lets the percentage with the highest F pass.
+@ 11 Wrap everything to work in logarithm
+[[ttr]]: applies the logarithm to the price before training and the exponential after predicting.
+h: Whoever uses the model gives it a home and receives dollars.
+@ 14-17 XGBoost, with its settings
+It creates the model without training it. The numbers are [[hyper|hyperparameters]] chosen with Optuna in [>optuna].
+p: objective='reg:absoluteerror' :: Tries to lower the absolute error. On the logarithm, it is almost the same as the percentage error.
+p: n_jobs=1 :: One core per model: the partitions are shared among cores, not each model.
+p: random_state=SEED :: Fixes the draw of homes and columns.
+@ 18-19 Random Forest, with its own
+p: max_features=0.5238 :: At each cut it chooses among 52 % of the columns, drawn at random.
+p: min_samples_leaf=1 :: Allows leaves of a single home.
+p: max_depth=16 :: Up to 16 questions in a row.
+@ 20-22 The three that are compared
+A dictionary: name on the left, model on the right.
+h: <code>MODELS</code> has the baseline and the two techniques. None is trained yet.

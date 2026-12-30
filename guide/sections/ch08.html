@@ -1,0 +1,30 @@
+<section id="hundred" data-report="8" data-thread="The chosen one is XGBoost. Now it has to be shown that it beats Random Forest, and not by luck.">
+ <div class="head"><h2>XGBoost against Random Forest, 100 times</h2><p>XGBoost errs less than Random Forest on 92 of the 100 partitions, always with the same homes for both.<span class="hint">Play to go from 1 to 100 partitions. The errors are the real saved ones.</span></p></div>
+ <div class="layout two">
+  <div class="col"><div class="panel grow"><div class="g" data-v="duel"></div><p class="step" id="duel-p"></p></div>
+   <div class="panel fixed" style="overflow-x:auto"><table id="hu-t"></table></div></div>
+  <div class="col"><div data-cell="69" class="grow"></div>
+   <div class="questions"><button data-code="70"></button>{{q: What is a partition? :: One of the 100 divisions of the training data of [>folds]: nine parts train and one validates. XGBoost and Random Forest use exactly the same, so their errors are compared in pairs.}}{{q: How many models are trained here? :: 300: three models on 100 partitions.}}{{q: Are the points of the chart those of the report? :: They are the errors saved for the same 100 partitions (E26). The report computes them again and the average changes in the second decimal.}}</div></div>
+ </div>
+</section>
+<section id="wilcoxon" data-report="8" data-thread="It almost always wins. A statistical test says how rare that would be if the two were equal.">
+ <div class="head"><h2>Is the difference real or chance?</h2><p>If the two models were equally good, such a repeated advantage would come out by chance with a probability near zero. The difference is real.<span class="hint">Play to see the computation of [[wilcoxon|Wilcoxon]] with 10 partitions and then with the 100.</span></p></div>
+ <div class="layout wide">
+  <div class="panel"><h3>How it is computed, step by step</h3><div class="g" data-v="signed-ranks"></div><p class="step" id="wil-p"></p></div>
+  <div class="col">
+   <div class="panel grow scroll"><h3>The question, written as hypotheses</h3><table><tr><td><b>[[h0|H₀]]</b></td><td>Both err the same: the median of the difference is 0.</td></tr><tr><td><b>H₁</b></td><td>They do not err the same.</td></tr><tr><td><b>α</b></td><td>0.05: the accepted risk of seeing a difference that does not exist.</td></tr><tr><td><b>p</b></td><td>If H₀ were true, the probability of seeing differences as loaded to one side as the observed ones. If p &lt; α, H₀ is rejected.</td></tr></table>
+   <h3>With the 100 partitions of the report</h3><div class="row"><div><div class="figure" id="wil-w"></div><p class="m">W, the ranks of Random Forest. If equal, they would be about 2 525</p></div><div><div class="figure r" id="wil-pv" style="font-size:26px;padding-top:8px"></div><p class="m">[[pvalue|p-value]]</p></div></div></div>
+   <div class="questions">{{q: Why Wilcoxon and not Student's t? :: The t test assumes the differences follow a bell, and a few extreme partitions dominate it. Wilcoxon uses ranks: a huge difference is only “the largest”.}}{{q: Why paired? :: Because each difference comes from the same partition. A hard partition is hard for both, and subtracting cancels that difficulty.}}{{q: What is the rule of choice? :: Fixed beforehand, with Wilcoxon: XGBoost if its MAPE is lower and p is below 0.05. Otherwise Random Forest, which has fewer settings. The corrected test of [>corrected], added later, gives the same choice.}}</div></div>
+ </div>
+</section>
+<section id="corrected" data-report="8" data-thread="Wilcoxon assumes independent partitions, and these share homes. It is repeated with a test that corrects for that.">
+ <div class="head"><h2>A second, more demanding test</h2><p>The 100 partitions share almost all their homes. The correction of [[nadeau|Nadeau and Bengio]] multiplies the variance by 12, and the difference is still significant.</p></div>
+ <div class="layout two">
+  <div class="panel"><h3>Any two trainings of one repetition</h3><div class="g" data-v="overlap" style="flex:1 1 0"></div>
+   <h3>What changes in the computation</h3><div class="g" data-v="variance" style="flex:.6 1 0"></div><p>Without correction, the variance of the mean is divided by 100. Corrected, 1/9 is added, the proportion between validating and training. The variance grows 12 times and the deviation about 3.5.</p></div>
+  <div class="col"><div data-cell="72" class="grow"></div>
+   <div class="panel fixed" style="overflow-x:auto"><table id="co-t"></table></div>
+   <div class="panel red fixed"><h3>Conclusion</h3><p>Both tests reject H₀. <b>XGBoost</b> is chosen: 1.2 points less error and about USD 4 000 less per home.</p></div>
+   <div class="questions">{{q: What is a t test? :: It divides the mean difference by its uncertainty. If the ratio is large, the difference is well beyond what chance would move, and the p-value is small. The correction enlarges that uncertainty.}}{{q: Does such a small p mean a large difference? :: No. It says the difference is not chance. How much it matters is said by its size: 1.2 points of MAPE.}}</div></div>
+ </div>
+</section>

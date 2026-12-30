@@ -1,0 +1,17 @@
+why the test is harder
+@ 1-8 Training against test
+Houses, project units, homes per group, median price and share of expensive homes.
+@ 11-22 2 000 random splits
+It splits the groups at random and counts the share of expensive homes in each simulated test.
+p: rng.choice(..., replace=False) :: Draws 20 % of the groups without repeating.
+h: The p is the share of splits at least as extreme as the real one.
+@ 25-30 Segments
+The error with the price quartile, type and project of each home.
+@ 33-35 Both sets of errors
+@ 36-40 Validation with the mix of the test
+p: np.average(..., weights=...) :: The mean of each class weighted by how many the test has.
+@ 41-42 Error by price quartile
+@ 43-47 Chance
+How much the MAPE of a validation sample the size of the test varies.
+@ 49-51 Coverage by predicted price
+The share of real prices inside the range, by level of the prediction.

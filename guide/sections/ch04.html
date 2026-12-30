@@ -1,0 +1,31 @@
+<section id="groups" data-report="3" data-thread="The table is clean. Before analyzing it, a part is set aside, to measure at the end with new homes.">
+ <div class="head"><h2>Twin units and the test split</h2><p>The units of one project cost almost the same per m², so they always go together to training or together to the test.<span class="hint">Move forward with the arrows. The homes are <b>invented</b>.</span></p></div>
+ <div class="layout two">
+  <div class="panel"><div class="g" data-v="twins"></div><p class="step" id="twin-p"></p></div>
+  <div class="col">
+   <div class="panel red fixed"><h3>The idea</h3><p>The test is an exam with homes the model never saw. If apartment 301 is in training and its twin, 302, in the test, the model copies the price of 301 and gets it right without having learned anything: it is [[leakage|information leakage]] and the error comes out deceptively low.</p><p>That is why each project receives one code, <code>group_id</code>, and the split is made by whole group.</p></div>
+   <div class="panel grow scroll"><h3>How the test was set aside</h3><ul><li>By whole group, never one unit on each side.</li><li>Before fitting any step that learns from the data.</li><li>The homes that were already in the test of the previous version stay there.</li><li>A group with listings on both sides goes to training.</li><li>New groups are split 80/20 with [[seed|seed 42]].</li></ul>
+   <div class="row"><div><div class="figure a">{{@train}}</div><p class="m">training, in {{@train_groups}} groups</p></div><div><div class="figure r">{{@test}}</div><p class="m">test, {{@test_share}} %</p></div></div></div>
+   <div class="questions">{{q: How is a repeated listing recognized? :: Same sector and type, equal features and price within ±2 %. They are merged in one row that keeps all the source listings: {{@merged}} rows left that way. They also share <code>group_id</code>.}}{{q: Why keep the previous split? :: So that no test home had been part of a training of the previous version. The effect it had is in [>composition].}}{{q: Are {{@train}} homes enough? :: Each sector and type has hundreds of cases except the apartments of Puembo. The learning curve ([>learning]) says that more listings would still help.}}</div>
+  </div>
+ </div>
+</section>
+<section id="levels" data-report="6" data-thread="With the test stored away, the rest is divided: homes to learn from and homes to choose with.">
+ <div class="head"><h2>Learn, decide and check with different homes</h2><p>Each level uses homes the previous one did not touch. The error goes up at each one, and the one that counts is that of new homes.<span class="hint">The animation walks through the three levels. The errors are the real ones.</span></p></div>
+ <div class="layout two">
+  <div class="col"><div class="panel grow"><div class="g" data-v="levels"></div><p class="step" id="lev-p"></p></div>
+   <div class="panel fixed"><h3>What each level decides</h3><table class="lev"><tr><td>[[training|Training]]</td><td>The model learns its <b>parameters</b>: the questions of each tree, the medians, the neighbors.</td></tr><tr><td>Validation</td><td>The team <b>chooses</b>: variables, model and [[hyper|hyperparameters]]. It is measured 100 times.</td></tr><tr><td class="r">Test</td><td>It is <b>measured at the end</b>, with the model already chosen.</td></tr></table></div></div>
+  <div class="col"><div data-cell="29" class="grow"></div>
+   <div class="panel red fixed"><h3>The rule of the whole journey</h3><p>A change is adopted only if it lowers the validation MAPE by at least <b>0.3 points</b>. Less than that fits in what varies from one [[fold|partition]] to another.</p></div>
+   <div class="questions">{{q: When is the test opened? :: At the end, with the model, its variables and its parameters already fixed. Later readings only describe the errors of that model and of the sophisticated one.}}{{q: What are X and y? :: <b>X</b> is the table with what the model may look at: {{@train}} rows and 26 columns. <b>y</b> is the column of answers, the price in dollars. The convention comes from y = f(X).}}{{q: 26 columns or 23 predictors? :: 23 are [[predictor|predictors]]. The other 3, latitude, longitude and group_id, travel with the table only to compute the neighbors' price per m², and the pipeline removes them before the model.}}{{q: Where does 0.3 come from? :: It is a threshold the team fixed before experimenting, so as not to adopt changes that were luck. The statistical tests of [>hundred] complement it.}}</div></div>
+ </div>
+</section>
+<section id="folds" data-report="6.1" data-thread="Validation is not done once: it is repeated 100 times, so the result does not depend on one draw.">
+ <div class="head"><h2>Cross-validation, 10 × 10 and by group</h2><p>The error is measured 100 times, and each time whole projects go to one side only. So the figure does not depend on one draw and no twin unit ends up on both sides.<span class="hint">The animation builds the partitions; at the end, hover each square: they are the real errors.</span></p></div>
+ <div class="layout two">
+  <div class="panel"><div class="g" data-v="folds"></div><p class="step" id="fold-p"></p></div>
+  <div class="col"><div data-cell="31" class="grow"></div>
+   <div class="panel fixed"><p>Both models use <b>the same</b> 100 [[fold|partitions]]: the results are [[paired|paired]] and are subtracted one by one in [>hundred].</p></div>
+   <div class="questions">{{q: Why not a single split? :: The error depends on which homes fall where: it goes from about 14 % to 23 % from one partition to another. With 100 one sees the average and how much it varies.}}{{q: Why 10 × 10? :: It is a standard scheme for a statistical comparison, and with {{@train}} homes it can be run. Each partition trains with about 1 270 and validates with about 140.}}{{q: Why GroupKFold and not KFold? :: KFold deals out loose rows and would separate twin units, which is the leakage of [>groups]. [[group|GroupKFold]] deals out whole projects.}}{{q: Why do validations measure {{@val_min}} to {{@val_max}} homes? :: Groups do not have the same size, some have dozens of units, and they are not split to make the number even.}}</div></div>
+ </div>
+</section>
