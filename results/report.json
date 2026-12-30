@@ -1,0 +1,848 @@
+{
+ "data": "private",
+ "homes": {
+  "training": 1409,
+  "test": 313,
+  "groups": 1057,
+  "inputs_kept": 32,
+  "inputs": 47
+ },
+ "cross_validation": {
+  "Baseline (median)": {
+   "MAPE (%)": 51.121152,
+   "MAE (USD)": 212298.808527,
+   "RMSE (USD)": 423965.188132,
+   "R\u00b2": -0.106178
+  },
+  "Random Forest": {
+   "MAPE (%)": 18.703628,
+   "MAE (USD)": 85963.52896,
+   "RMSE (USD)": 207317.141838,
+   "R\u00b2": 0.735507
+  },
+  "XGBoost": {
+   "MAPE (%)": 17.524668,
+   "MAE (USD)": 82017.708621,
+   "RMSE (USD)": 200170.44654,
+   "R\u00b2": 0.75053
+  }
+ },
+ "xgboost_against_random_forest": {
+  "MAPE (%)": {
+   "XGBoost": 17.524668,
+   "Random Forest": 18.703628,
+   "mean difference": -1.17896,
+   "partitions where XGBoost wins": 92,
+   "Wilcoxon W": 148.0,
+   "Wilcoxon p": 3.01068e-16,
+   "corrected t p": 6.8e-05
+  },
+  "MAE (USD)": {
+   "XGBoost": 82017.708621,
+   "Random Forest": 85963.52896,
+   "mean difference": -3945.820339,
+   "partitions where XGBoost wins": 80,
+   "Wilcoxon W": 538.0,
+   "Wilcoxon p": 0.0,
+   "corrected t p": 0.01389
+  }
+ },
+ "interval_q80": 0.2628953883199438,
+ "test": {
+  "XGBoost \u00b7 test": {
+   "MAPE (%)": 20.294087,
+   "MAE (USD)": 96518.499451,
+   "RMSE (USD)": 174043.325443,
+   "R\u00b2": 0.77921
+  },
+  "Baseline \u00b7 test": {
+   "MAPE (%)": 51.419499,
+   "MAE (USD)": 242787.955272,
+   "RMSE (USD)": 408509.641153,
+   "R\u00b2": -0.216378
+  },
+  "XGBoost \u00b7 cross-validation": {
+   "MAPE (%)": 17.524668,
+   "MAE (USD)": 82017.708621,
+   "RMSE (USD)": 200170.44654,
+   "R\u00b2": 0.75053
+  }
+ },
+ "test_interval95": {
+  "XGBoost \u00b7 test, 95 % interval: from": {
+   "MAPE (%)": 18.214717,
+   "MAE (USD)": 81071.520158,
+   "RMSE (USD)": 142275.59137,
+   "R\u00b2": 0.707971,
+   "coverage (%)": 69.564498
+  },
+  "\u2026 to": {
+   "MAPE (%)": 22.642834,
+   "MAE (USD)": 114269.276514,
+   "RMSE (USD)": 206258.706557,
+   "R\u00b2": 0.834605,
+   "coverage (%)": 79.503106
+  }
+ },
+ "test_median_error": 16.986375000000002,
+ "test_coverage": 74.76038338658148,
+ "test_coverage_by_predicted_quartile": {
+  "1": 88.52459016393442,
+  "2": 80.88235294117648,
+  "3": 83.33333333333334,
+  "4": 56.60377358490566
+ },
+ "composition": {
+  "train": {
+   "houses (%)": 55.57,
+   "project units (%)": 17.03,
+   "homes per group": 1.33,
+   "median price (USD)": 258171.0,
+   "above the training 75th percentile (%)": 25.12
+  },
+  "test": {
+   "houses (%)": 71.88,
+   "project units (%)": 3.19,
+   "homes per group": 1.16,
+   "median price (USD)": 295000.0,
+   "above the training 75th percentile (%)": 33.87
+  }
+ },
+ "validation_weighted_to_test_mix": {
+  "price quartile": 18.134599380949982,
+  "price quartile, type, project": 18.445322358685477
+ },
+ "similar_homes_price_difference": {
+  "one_per_project": 22.645678914864575,
+  "group_id": 25.661904761904687
+ },
+ "permutation_importance": {
+  "bedrooms": {
+   "MAPE increase (points)": -0.086423,
+   "deviation": 0.102084
+  },
+  "desc_gym": {
+   "MAPE increase (points)": -0.014022,
+   "deviation": 0.152882
+  },
+  "desc_gated": {
+   "MAPE increase (points)": -0.006386,
+   "deviation": 0.032172
+  },
+  "desc_terrace": {
+   "MAPE increase (points)": 0.0,
+   "deviation": 0.0
+  },
+  "desc_pool": {
+   "MAPE increase (points)": 0.001163,
+   "deviation": 0.038485
+  },
+  "desc_security": {
+   "MAPE increase (points)": 0.023423,
+   "deviation": 0.022685
+  },
+  "desc_stone_finish": {
+   "MAPE increase (points)": 0.024968,
+   "deviation": 0.051236
+  },
+  "desc_bbq": {
+   "MAPE increase (points)": 0.031748,
+   "deviation": 0.022007
+  },
+  "desc_study": {
+   "MAPE increase (points)": 0.051672,
+   "deviation": 0.038855
+  },
+  "desc_service_room": {
+   "MAPE increase (points)": 0.071129,
+   "deviation": 0.035807
+  },
+  "desc_garden": {
+   "MAPE increase (points)": 0.076935,
+   "deviation": 0.072632
+  },
+  "desc_spa": {
+   "MAPE increase (points)": 0.087971,
+   "deviation": 0.104519
+  },
+  "desc_luxury": {
+   "MAPE increase (points)": 0.1196,
+   "deviation": 0.126399
+  },
+  "property_type": {
+   "MAPE increase (points)": 0.121858,
+   "deviation": 0.220164
+  },
+  "desc_view": {
+   "MAPE increase (points)": 0.13173,
+   "deviation": 0.118282
+  },
+  "desc_fireplace": {
+   "MAPE increase (points)": 0.204261,
+   "deviation": 0.0654
+  },
+  "is_project_unit": {
+   "MAPE increase (points)": 0.223646,
+   "deviation": 0.05642
+  },
+  "location (latitude and longitude \u2192 neighbors)": {
+   "MAPE increase (points)": 1.190257,
+   "deviation": 0.219707
+  },
+  "parking_spaces": {
+   "MAPE increase (points)": 1.205796,
+   "deviation": 0.3267
+  },
+  "bathrooms": {
+   "MAPE increase (points)": 1.467303,
+   "deviation": 0.275922
+  },
+  "age_years": {
+   "MAPE increase (points)": 2.506279,
+   "deviation": 0.460989
+  },
+  "sector": {
+   "MAPE increase (points)": 2.940339,
+   "deviation": 0.492584
+  },
+  "area_m2": {
+   "MAPE increase (points)": 14.869378,
+   "deviation": 0.798096
+  },
+  "area_covered_m2": {
+   "MAPE increase (points)": 27.350071,
+   "deviation": 0.80938
+  }
+ },
+ "eda": {
+  "homes_by_sector_and_type": {
+   "cumbaya": {
+    "apartment": 407,
+    "house": 351
+   },
+   "puembo": {
+    "apartment": 16,
+    "house": 164
+   },
+   "tumbaco": {
+    "apartment": 203,
+    "house": 268
+   }
+  },
+  "median_price_by_sector_and_type": {
+   "cumbaya": {
+    "apartment": 235000.0,
+    "house": 435000.0
+   },
+   "puembo": {
+    "apartment": 264000.0,
+    "house": 352000.0
+   },
+   "tumbaco": {
+    "apartment": 161000.0,
+    "house": 230000.0
+   }
+  },
+  "skewness": [
+   4.287776832427556,
+   0.8093055141226002
+  ],
+  "words": {
+   "desc_service_room": {
+    "homes that mention it (%)": 8.289768,
+    "median price with / without": 2.190581
+   },
+   "desc_fireplace": {
+    "homes that mention it (%)": 9.335325,
+    "median price with / without": 1.850806
+   },
+   "desc_study": {
+    "homes that mention it (%)": 28.902166,
+    "median price with / without": 1.673913
+   },
+   "desc_garden": {
+    "homes that mention it (%)": 55.339806,
+    "median price with / without": 1.456311
+   },
+   "desc_spa": {
+    "homes that mention it (%)": 22.031367,
+    "median price with / without": 1.293306
+   },
+   "desc_luxury": {
+    "homes that mention it (%)": 39.805825,
+    "median price with / without": 1.282706
+   },
+   "desc_view": {
+    "homes that mention it (%)": 15.384615,
+    "median price with / without": 1.248031
+   },
+   "desc_gated": {
+    "homes that mention it (%)": 54.59298,
+    "median price with / without": 1.176804
+   },
+   "desc_stone_finish": {
+    "homes that mention it (%)": 9.48469,
+    "median price with / without": 1.132353
+   },
+   "desc_bbq": {
+    "homes that mention it (%)": 48.618372,
+    "median price with / without": 1.110835
+   },
+   "desc_pool": {
+    "homes that mention it (%)": 37.864078,
+    "median price with / without": 1.007781
+   },
+   "desc_terrace": {
+    "homes that mention it (%)": 36.818521,
+    "median price with / without": 0.983681
+   },
+   "desc_security": {
+    "homes that mention it (%)": 41.000747,
+    "median price with / without": 0.95001
+   },
+   "desc_gym": {
+    "homes that mention it (%)": 29.350261,
+    "median price with / without": 0.87037
+   }
+  },
+  "missing_percent": {
+   "bedrooms": 0.0,
+   "is_project_unit": 0.0,
+   "age_years": 0.4,
+   "area_m2": 0.6,
+   "bathrooms": 0.6,
+   "parking_spaces": 0.9,
+   "area_covered_m2": 3.8,
+   "desc_pool": 5.0,
+   "latitude": 21.1
+  },
+  "with_coordinates_percent": 78.92122072391767,
+  "spearman": {
+   "price_usd": {
+    "price_usd": 1.0,
+    "area_m2": 0.834183,
+    "area_covered_m2": 0.862582,
+    "bedrooms": 0.642614,
+    "bathrooms": 0.755665,
+    "parking_spaces": 0.714469,
+    "age_years": 0.328394
+   },
+   "area_m2": {
+    "price_usd": 0.834183,
+    "area_m2": 1.0,
+    "area_covered_m2": 0.936065,
+    "bedrooms": 0.738723,
+    "bathrooms": 0.755698,
+    "parking_spaces": 0.755368,
+    "age_years": 0.503237
+   },
+   "area_covered_m2": {
+    "price_usd": 0.862582,
+    "area_m2": 0.936065,
+    "area_covered_m2": 1.0,
+    "bedrooms": 0.78557,
+    "bathrooms": 0.803545,
+    "parking_spaces": 0.754829,
+    "age_years": 0.521762
+   },
+   "bedrooms": {
+    "price_usd": 0.642614,
+    "area_m2": 0.738723,
+    "area_covered_m2": 0.78557,
+    "bedrooms": 1.0,
+    "bathrooms": 0.785752,
+    "parking_spaces": 0.652888,
+    "age_years": 0.436156
+   },
+   "bathrooms": {
+    "price_usd": 0.755665,
+    "area_m2": 0.755698,
+    "area_covered_m2": 0.803545,
+    "bedrooms": 0.785752,
+    "bathrooms": 1.0,
+    "parking_spaces": 0.652348,
+    "age_years": 0.356882
+   },
+   "parking_spaces": {
+    "price_usd": 0.714469,
+    "area_m2": 0.755368,
+    "area_covered_m2": 0.754829,
+    "bedrooms": 0.652888,
+    "bathrooms": 0.652348,
+    "parking_spaces": 1.0,
+    "age_years": 0.428252
+   },
+   "age_years": {
+    "price_usd": 0.328394,
+    "area_m2": 0.503237,
+    "area_covered_m2": 0.521762,
+    "bedrooms": 0.436156,
+    "bathrooms": 0.356882,
+    "parking_spaces": 0.428252,
+    "age_years": 1.0
+   }
+  }
+ },
+ "filter_scores": [
+  [
+   "areas__area_covered_m2",
+   4185.4,
+   true
+  ],
+  [
+   "areas__area_m2",
+   3893.2,
+   true
+  ],
+  [
+   "numeric__bathrooms",
+   1133.9,
+   true
+  ],
+  [
+   "numeric__parking_spaces",
+   892.2,
+   true
+  ],
+  [
+   "numeric__bedrooms",
+   693.0,
+   true
+  ],
+  [
+   "categorical__property_type_apartment",
+   251.8,
+   true
+  ],
+  [
+   "categorical__property_type_house",
+   251.8,
+   true
+  ],
+  [
+   "numeric__age_years",
+   192.8,
+   true
+  ],
+  [
+   "numeric__desc_study",
+   175.0,
+   true
+  ],
+  [
+   "categorical__sector_tumbaco",
+   130.5,
+   true
+  ],
+  [
+   "numeric__desc_service_room",
+   118.8,
+   true
+  ],
+  [
+   "numeric__desc_fireplace",
+   101.5,
+   true
+  ],
+  [
+   "numeric__desc_garden",
+   94.5,
+   true
+  ],
+  [
+   "numeric__desc_luxury",
+   77.9,
+   true
+  ],
+  [
+   "numeric__desc_spa",
+   60.8,
+   true
+  ],
+  [
+   "categorical__sector_cumbaya",
+   47.2,
+   true
+  ],
+  [
+   "categorical__sector_puembo",
+   29.3,
+   true
+  ],
+  [
+   "numeric__is_project_unit",
+   26.4,
+   true
+  ],
+  [
+   "numeric__neighbors_price_m2",
+   20.8,
+   true
+  ],
+  [
+   "numeric__desc_gated",
+   16.0,
+   true
+  ],
+  [
+   "numeric__desc_view",
+   15.0,
+   true
+  ],
+  [
+   "numeric__desc_bbq",
+   13.4,
+   true
+  ],
+  [
+   "numeric__desc_stone_finish",
+   8.6,
+   true
+  ],
+  [
+   "numeric__desc_gym",
+   8.4,
+   true
+  ],
+  [
+   "numeric__missingindicator_age_years",
+   4.5,
+   true
+  ],
+  [
+   "numeric__missingindicator_parking_spaces",
+   3.8,
+   true
+  ],
+  [
+   "numeric__missingindicator_neighbors_price_m2",
+   2.8,
+   true
+  ],
+  [
+   "numeric__desc_pool",
+   1.9,
+   true
+  ],
+  [
+   "areas__missingindicator_area_covered_m2",
+   0.6,
+   true
+  ],
+  [
+   "areas__missingindicator_area_m2",
+   0.4,
+   true
+  ],
+  [
+   "numeric__desc_security",
+   0.4,
+   true
+  ],
+  [
+   "numeric__missingindicator_bathrooms",
+   0.2,
+   true
+  ],
+  [
+   "numeric__missingindicator_desc_service_room",
+   0.1,
+   false
+  ],
+  [
+   "numeric__missingindicator_desc_garden",
+   0.1,
+   false
+  ],
+  [
+   "numeric__missingindicator_desc_bbq",
+   0.1,
+   false
+  ],
+  [
+   "numeric__missingindicator_desc_pool",
+   0.1,
+   false
+  ],
+  [
+   "numeric__missingindicator_desc_view",
+   0.1,
+   false
+  ],
+  [
+   "numeric__missingindicator_desc_gated",
+   0.1,
+   false
+  ],
+  [
+   "numeric__missingindicator_desc_security",
+   0.1,
+   false
+  ],
+  [
+   "numeric__missingindicator_desc_terrace",
+   0.1,
+   false
+  ],
+  [
+   "numeric__missingindicator_desc_spa",
+   0.1,
+   false
+  ],
+  [
+   "numeric__missingindicator_desc_fireplace",
+   0.1,
+   false
+  ],
+  [
+   "numeric__missingindicator_desc_study",
+   0.1,
+   false
+  ],
+  [
+   "numeric__missingindicator_desc_stone_finish",
+   0.1,
+   false
+  ],
+  [
+   "numeric__missingindicator_desc_gym",
+   0.1,
+   false
+  ],
+  [
+   "numeric__missingindicator_desc_luxury",
+   0.1,
+   false
+  ],
+  [
+   "numeric__desc_terrace",
+   0.0,
+   false
+  ]
+ ],
+ "test_error_by_segment": {
+  "price range": [
+   [
+    "[0.0, 177000.0)",
+    66,
+    15.013093313039601,
+    17.39190010127752
+   ],
+   [
+    "[177000.0, 258000.0)",
+    68,
+    16.320097373188407,
+    18.474283965903208
+   ],
+   [
+    "[258000.0, 410000.0)",
+    73,
+    14.738097098214286,
+    21.21315010410946
+   ],
+   [
+    "[410000.0, inf)",
+    106,
+    19.56497070015221,
+    22.63559123627436
+   ]
+  ],
+  "property_type": [
+   [
+    "apartment",
+    88,
+    17.78967615941682,
+    20.120889500015014
+   ],
+   [
+    "house",
+    225,
+    16.47231878698225,
+    20.361826973375496
+   ]
+  ],
+  "sector": [
+   [
+    "cumbaya",
+    171,
+    17.27703125,
+    19.932702666338898
+   ],
+   [
+    "puembo",
+    29,
+    11.52174562101911,
+    17.037960173620032
+   ],
+   [
+    "tumbaco",
+    113,
+    17.448621746554366,
+    21.67660481444138
+   ]
+  ]
+ },
+ "random_splits": {
+  "from": 13.0,
+  "counts": [
+   2,
+   1,
+   2,
+   6,
+   16,
+   39,
+   63,
+   87,
+   157,
+   171,
+   243,
+   219,
+   142,
+   206,
+   212,
+   154,
+   96,
+   75,
+   39,
+   36,
+   13,
+   11,
+   5,
+   4,
+   0,
+   1
+  ],
+  "p95": 31.22923588039867,
+  "observed": 33.87,
+  "p": 0.011
+ },
+ "similar_homes_histogram": {
+  "pairs": 2308,
+  "width": 5,
+  "median": 22.64567972545953,
+  "p75": 43.38996031746034,
+  "counts": [
+   327,
+   303,
+   213,
+   215,
+   178,
+   149,
+   132,
+   115,
+   126,
+   88,
+   77,
+   74,
+   60,
+   41,
+   37,
+   25,
+   24,
+   19,
+   15,
+   13,
+   77
+  ]
+ },
+ "by_type": {
+  "house": {
+   "homes": 783,
+   "price_quartiles": [
+    210000.0,
+    330000.0,
+    620000.0
+   ],
+   "median_price_m2": 1228.0,
+   "median_covered_area": 279.0,
+   "median_bedrooms": 3.0,
+   "median_age": 9.0,
+   "new_percent": 28.991060025542787,
+   "project_units_percent": 7.662835249042145,
+   "words_percent": {
+    "desc_pool": 36.043360433604335,
+    "desc_garden": 68.97018970189703,
+    "desc_bbq": 51.6260162601626,
+    "desc_view": 11.924119241192411,
+    "desc_gated": 73.17073170731707,
+    "desc_security": 43.360433604336045,
+    "desc_gym": 16.93766937669377,
+    "desc_terrace": 26.151761517615174,
+    "desc_study": 42.81842818428184,
+    "desc_fireplace": 12.330623306233063,
+    "desc_spa": 21.544715447154474,
+    "desc_service_room": 13.279132791327914,
+    "desc_stone_finish": 12.330623306233063,
+    "desc_luxury": 39.56639566395664
+   },
+   "words_price_ratio": {
+    "desc_pool": 1.0350457317073172,
+    "desc_garden": 1.3845,
+    "desc_bbq": 1.2207357859531773,
+    "desc_view": 1.9089456869009584,
+    "desc_gated": 0.9157617021276596,
+    "desc_security": 0.9186578107478651,
+    "desc_gym": 1.0347598221378158,
+    "desc_terrace": 1.18125,
+    "desc_study": 1.619331341053418,
+    "desc_fireplace": 2.096774193548387,
+    "desc_spa": 2.0253848231163922,
+    "desc_service_room": 1.8266406807175044,
+    "desc_stone_finish": 1.1158536585365855,
+    "desc_luxury": 1.6016804516213732
+   },
+   "validation_mape": 18.643999377576712,
+   "validation_median_error": 14.722232142857143,
+   "validation_median_bias": 1.7019419642857143
+  },
+  "apartment": {
+   "homes": 626,
+   "price_quartiles": [
+    155000.0,
+    209000.0,
+    282000.0
+   ],
+   "median_price_m2": 1780.0,
+   "median_covered_area": 123.0,
+   "median_bedrooms": 2.0,
+   "median_age": 0.0,
+   "new_percent": 57.98722044728435,
+   "project_units_percent": 28.753993610223645,
+   "words_percent": {
+    "desc_pool": 40.099833610648915,
+    "desc_garden": 38.60232945091514,
+    "desc_bbq": 44.92512479201331,
+    "desc_view": 19.633943427620633,
+    "desc_gated": 31.78036605657238,
+    "desc_security": 38.10316139767055,
+    "desc_gym": 44.592346089850246,
+    "desc_terrace": 49.91680532445923,
+    "desc_study": 11.813643926788686,
+    "desc_fireplace": 5.657237936772046,
+    "desc_spa": 22.628951747088184,
+    "desc_service_room": 2.1630615640599005,
+    "desc_stone_finish": 5.990016638935108,
+    "desc_luxury": 40.099833610648915
+   },
+   "words_price_ratio": {
+    "desc_pool": 0.9767441860465116,
+    "desc_garden": 1.295342105263158,
+    "desc_bbq": 0.9719702299403858,
+    "desc_view": 0.9883720930232558,
+    "desc_gated": 1.0512031497868926,
+    "desc_security": 0.9476854516414606,
+    "desc_gym": 1.0727669058757257,
+    "desc_terrace": 1.1733233209743277,
+    "desc_study": 1.2709430641948454,
+    "desc_fireplace": 1.3098212336575545,
+    "desc_spa": 1.1809045226130652,
+    "desc_service_room": 1.5183357112559288,
+    "desc_stone_finish": 1.0468164883113422,
+    "desc_luxury": 1.2020460358056266
+   },
+   "validation_mape": 16.330695687948786,
+   "validation_median_error": 13.38505229226361,
+   "validation_median_bias": -1.4857843491629787
+  }
+ }
+}
