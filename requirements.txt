@@ -1,0 +1,12 @@
+# Notebooks and tests (Python 3.13). XGBoost is pinned because each version gives slightly different trees:
+# 3.4.1 is the one behind the published figures.
+numpy
+pandas>=3.0
+scipy
+scikit-learn>=1.9
+matplotlib
+seaborn
+optuna
+xgboost==3.4.1
+jupyter
+pytest
