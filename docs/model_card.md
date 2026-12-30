@@ -2,7 +2,7 @@
 
 ## Model
 An XGBoost regressor that predicts the logarithm of the **asking price** of a house or an apartment, inside one scikit-learn
-pipeline ([`src/model.py`](../src/model.py)): price per m² of the 10 nearest neighbors on the map, imputation and one-hot encoding,
+pipeline ([`src/model.py`](https://github.com/alexanderkholodov1/ml-prediction-house-prices/blob/main/src/model.py)): price per m² of the 10 nearest neighbors on the map, imputation and one-hot encoding,
 a filter that keeps 70 % of the columns, and 1 000 trees of depth 5 with absolute-error loss. Built by Alexander Kholodov, Paula
 Caicedo and Vaishali Desai for the Machine Learning course at Universidad San Francisco de Quito (USFQ), in the fall semester of 2026.
 
