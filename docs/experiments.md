@@ -3,7 +3,7 @@
 Everything that was tried on the data and on the models, with its result and what was decided, including what did not work.
 The project was made in the fall semester of 2026.
 Each entry has an identifier: `D` for the data, `T` for the text of the descriptions, `C` for conflicts between sources and
-`E` for models. Section 6.4 of the [report](../notebooks/02_report.ipynb) summarizes this log.
+`E` for models. Section 6.4 of the [report](https://github.com/alexanderkholodov1/ml-prediction-house-prices/blob/main/notebooks/02_report.ipynb) summarizes this log.
 
 All the figures come from the private dataset ([why it is not published](data_collection.md)). With the synthetic sample the
 scripts run, but they give other numbers.
@@ -22,7 +22,7 @@ scripts run, but they give other numbers.
 - **Selection bias:** the best of many attempts on the same partitions is optimistic. The number that counts is the one of the test
   set.
 
-The results of E20 to E32 are in [`results/`](../results), one JSON file per script.
+The results of E20 to E32 are in [`results/`](https://github.com/alexanderkholodov1/ml-prediction-house-prices/tree/main/results), one JSON file per script.
 
 ## 1. Data
 
@@ -42,7 +42,7 @@ The results of E20 to E32 are in [`results/`](../results), one JSON file per scr
 
 | ID | What | Result | Decision and reason |
 |---|---|---|---|
-| T1 | How advertisers write areas (1 771 descriptions) | The label goes before the number ("construction area: 360 m²") or after it, sometimes in a chain | Rules that look at both sides ([`src/description.py`](../src/description.py)) |
+| T1 | How advertisers write areas (1 771 descriptions) | The label goes before the number ("construction area: 360 m²") or after it, sometimes in a chain | Rules that look at both sides ([`src/description.py`](https://github.com/alexanderkholodov1/ml-prediction-house-prices/blob/main/src/description.py)) |
 | T2 | First manual review: 40 random descriptions | 29 right, 11 with some error, of 4 kinds | Rules corrected; the 11 cases became automatic tests |
 | T3 | Second manual review: another 40, not used to write the rules | Areas right in 37; built area right in 38. The failures are ambiguous texts | This is the accuracy that is reported |
 | T4 | Built area of the text against the covered area of the portal (891 listings with both) | Within ±10 % in 78 % and within ±25 % in 88 %; median ratio 1.00 | The extraction is reliable |
@@ -90,7 +90,7 @@ portal A (923 of 1 970 pages) and was provisional; E20 repeats it with the compl
 ## 5. Models on the final dataset (`2026-12-10`)
 
 ### E20 · Which dataset and which variables
-[`e20_variables.py`](../experiments/e20_variables.py). Same control (HGB, 7 variables) on both datasets, compared on the 1 227
+[`e20_variables.py`](https://github.com/alexanderkholodov1/ml-prediction-house-prices/blob/main/experiments/e20_variables.py). Same control (HGB, 7 variables) on both datasets, compared on the 1 227
 homes they share: 20.0 % with D3 and **19.0 % with D7**, an improvement of 1.0 point (95 % interval by groups [0.2, 1.9]). Then, each
 new group of variables on the control of D7 (18.82 %), with the corrected t of Nadeau and Bengio:
 
@@ -105,12 +105,12 @@ new group of variables on the control of D7 (18.82 %), with the corrected t of N
 | Signals of the listing | +0.29 | 3 of 10 | 0.50 | Not adopted |
 | **The three adopted, together** | **−1.14 (17.67 %)** | 10 of 10 | 0.03 | Final variables |
 
-Homes are paired across datasets by their listings ([`src/matching.py`](../src/matching.py)). With 10 partitions no group is significant alone;
+Homes are paired across datasets by their listings ([`src/matching.py`](https://github.com/alexanderkholodov1/ml-prediction-house-prices/blob/main/src/matching.py)). With 10 partitions no group is significant alone;
 the three adopted together are. They were fixed with an initial measurement in which each one lowered the error by at least 0.3 points,
 and the audit below measured them again: bedrooms and parking spaces do not reach that margin on their own, and coordinates do.
 
 ### E21 · Twelve families of models, plus the control
-[`e21_models.py`](../experiments/e21_models.py). Exploration, 5 × 2. MAPE by family:
+[`e21_models.py`](https://github.com/alexanderkholodov1/ml-prediction-house-prices/blob/main/experiments/e21_models.py). Exploration, 5 × 2. MAPE by family:
 
 | Family | MAPE | Family | MAPE |
 |---|---|---|---|
@@ -127,7 +127,7 @@ correcting the error with a second model 17.06 % at best. No derived variable pa
 correlations of 0.96 to 0.98: averaging adds 0.1 points at most.
 
 ### E22 · Formal protocol, 10 × 10
-[`e22_protocol.py`](../experiments/e22_protocol.py)
+[`e22_protocol.py`](https://github.com/alexanderkholodov1/ml-prediction-house-prices/blob/main/experiments/e22_protocol.py)
 
 | Model | MAPE | MAE (USD) | RMSE (USD) | R² |
 |---|---|---|---|---|
@@ -146,19 +146,19 @@ and HGB are worse than the best (p < 0.001 with Holm's correction). Ridge with d
 
 | ID | Attempt | Result | Decision and reason |
 |---|---|---|---|
-| E23 | Weights 1/√price in training ([script](../experiments/e23_weights.py)) | XGBoost 17.49 → 17.22 (p = 0.12); LightGBM 17.74 → 17.38 (p = 0.13) | In XGBoost it does not pass the rule |
-| E24 | Add the homes of portals B (598) and C (74) to the training data ([script](../experiments/e24_other_sources.py)) | Portal A alone 17.49; + C 17.48 (Nadeau–Bengio p = 0.95); + B 17.89 (p = 0.08; Wilcoxon p < 0.001, worse); + both 17.85 (p = 0.17) | Training uses portal A only. The other rows lack most of the covered areas, coordinates, ages and descriptions |
-| E25 | Optuna over the whole pipeline, with the share of variables as a hyperparameter ([script](../experiments/e25_final_model.py)) | In 10 × 10: XGBoost 17.75, RF 18.70. The parameters of E21 in the same pipeline, 17.50 | The surface is flat, and the best of each search is somewhat overfitted to its partitions: the parameters of E21 stay |
-| E26 | Share of variables kept by the filter, and formal comparison ([script](../experiments/e26_final_config.py)) | 10 % 23.52 · 20 % 19.05 · 30 % 18.65 · 40 % 17.91 · 50 % 17.72 · 60 % 17.60 · **70 % 17.53** · 80 % 17.60 · 90 % 17.57 · 100 % 17.50 | **Final model: XGBoost with 70 % of the columns (32 of 47).** It beats RF (18.70 %) in 92 % of the partitions |
-| E27 | Combine everything that helped a little ([script](../experiments/e27_sophisticated_model.py)) | Best: XGBoost + LightGBM + CatBoost with weights and portal C, 17.15 % (−0.33, Nadeau–Bengio p = 0.09) | Passes the rule, but the corrected test does not confirm it, and it adds two models, weights and another source |
-| E28 | Is location information missing? ([script](../experiments/e28_location.py)) | Error by sector: Cumbayá 17.5 %, Tumbaco 17.5 %, Puembo 18.6 %. Moran's I of the errors 0.095 (p = 0.001). + neighborhood of the address 17.50; + coordinates 17.39 (p = 0.45); one model per sector 17.81 (worse) | The model does not average the sectors. A weak spatial correlation of the error remains |
+| E23 | Weights 1/√price in training ([script](https://github.com/alexanderkholodov1/ml-prediction-house-prices/blob/main/experiments/e23_weights.py)) | XGBoost 17.49 → 17.22 (p = 0.12); LightGBM 17.74 → 17.38 (p = 0.13) | In XGBoost it does not pass the rule |
+| E24 | Add the homes of portals B (598) and C (74) to the training data ([script](https://github.com/alexanderkholodov1/ml-prediction-house-prices/blob/main/experiments/e24_other_sources.py)) | Portal A alone 17.49; + C 17.48 (Nadeau–Bengio p = 0.95); + B 17.89 (p = 0.08; Wilcoxon p < 0.001, worse); + both 17.85 (p = 0.17) | Training uses portal A only. The other rows lack most of the covered areas, coordinates, ages and descriptions |
+| E25 | Optuna over the whole pipeline, with the share of variables as a hyperparameter ([script](https://github.com/alexanderkholodov1/ml-prediction-house-prices/blob/main/experiments/e25_final_model.py)) | In 10 × 10: XGBoost 17.75, RF 18.70. The parameters of E21 in the same pipeline, 17.50 | The surface is flat, and the best of each search is somewhat overfitted to its partitions: the parameters of E21 stay |
+| E26 | Share of variables kept by the filter, and formal comparison ([script](https://github.com/alexanderkholodov1/ml-prediction-house-prices/blob/main/experiments/e26_final_config.py)) | 10 % 23.52 · 20 % 19.05 · 30 % 18.65 · 40 % 17.91 · 50 % 17.72 · 60 % 17.60 · **70 % 17.53** · 80 % 17.60 · 90 % 17.57 · 100 % 17.50 | **Final model: XGBoost with 70 % of the columns (32 of 47).** It beats RF (18.70 %) in 92 % of the partitions |
+| E27 | Combine everything that helped a little ([script](https://github.com/alexanderkholodov1/ml-prediction-house-prices/blob/main/experiments/e27_sophisticated_model.py)) | Best: XGBoost + LightGBM + CatBoost with weights and portal C, 17.15 % (−0.33, Nadeau–Bengio p = 0.09) | Passes the rule, but the corrected test does not confirm it, and it adds two models, weights and another source |
+| E28 | Is location information missing? ([script](https://github.com/alexanderkholodov1/ml-prediction-house-prices/blob/main/experiments/e28_location.py)) | Error by sector: Cumbayá 17.5 %, Tumbaco 17.5 %, Puembo 18.6 %. Moran's I of the errors 0.095 (p = 0.001). + neighborhood of the address 17.50; + coordinates 17.39 (p = 0.45); one model per sector 17.81 (worse) | The model does not average the sectors. A weak spatial correlation of the error remains |
 
 E21 to E23 were repeated without the price per m² of the neighbors: tuned XGBoost 17.40 % (17.49 % with them), LightGBM
 17.35 % (17.74 %). **The neighbors do not improve the model.** The final model keeps them because it was fixed before this
 result was known. E31 confirms it on other partitions.
 
 ### E31 · Checks of the final model
-[`e31_checks.py`](../experiments/e31_checks.py). Done after everything was decided, to measure what the report claims. Training data only,
+[`e31_checks.py`](https://github.com/alexanderkholodov1/ml-prediction-house-prices/blob/main/experiments/e31_checks.py). Done after everything was decided, to measure what the report claims. Training data only,
 on 50 new partitions of the same homes (they do not remove the optimism of having chosen variables and parameters with them).
 
 | | MAPE | Median error | Against the final model | p |
@@ -184,7 +184,7 @@ on 50 new partitions of the same homes (they do not remove the optimism of havin
 - **For a simpler version:** the filter and the neighbors can be removed without a measurable loss.
 
 ### E32 · A fairer linear model, and how optimistic validation is
-[`e32_nested.py`](../experiments/e32_nested.py). Done after everything was decided, to challenge two claims of the report. It
+[`e32_nested.py`](https://github.com/alexanderkholodov1/ml-prediction-house-prices/blob/main/experiments/e32_nested.py). Done after everything was decided, to challenge two claims of the report. It
 decides nothing: the final model does not change.
 
 **Is a linear model really that far behind?** E31 compared with a Ridge regression without tuning, trained on squared error while the
@@ -240,12 +240,12 @@ one of the training set of portal A, and are left out when that home is predicte
 *Change in MAPE, in points.* The effects are smaller, and the decisions and the final model are the same.
 
 ### E29 and E30 · A more sophisticated model
-E29 ([script](../experiments/e29_sophisticated.py)) adds municipal land values, distances to places of OpenStreetMap, weights,
+E29 ([script](https://github.com/alexanderkholodov1/ml-prediction-house-prices/blob/main/experiments/e29_sophisticated.py)) adds municipal land values, distances to places of OpenStreetMap, weights,
 LightGBM and the homes of portal C, and drops the neighbors. It was decided on 80 % of the training data and evaluated on a holdout of
 282 homes: MAPE 17.11 % against 18.67 % of the final model (difference −1.56, 95 % interval [−3.08, +0.12]), but with a
 higher RMSE.
 
-E30 ([script](../experiments/e30_sophisticated_final.py)) measures it, already frozen, with the protocol of E22, and then on
+E30 ([script](https://github.com/alexanderkholodov1/ml-prediction-house-prices/blob/main/experiments/e30_sophisticated_final.py)) measures it, already frozen, with the protocol of E22, and then on
 the test set for information only: the final model was already fixed.
 
 | | | MAPE | MAE (USD) | RMSE (USD) | R² |

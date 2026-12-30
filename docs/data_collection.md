@@ -18,10 +18,10 @@ Listings of houses and apartments for sale in Cumbayá, Tumbaco and Puembo (Quit
 The terms of use of portals A and C restrict automated collection or reuse of their content. For that reason, neither the listings
 nor the collection program are published. The repository contains:
 
-- **the results** ([`results/`](../results)), as totals and averages, and charts. In some charts each point is one real home, with no
+- **the results** ([`results/`](https://github.com/alexanderkholodov1/ml-prediction-house-prices/tree/main/results)), as totals and averages, and charts. In some charts each point is one real home, with no
   location and no identifier;
 - **the code**, from the raw tables to the final evaluation;
-- **a synthetic sample** with the same structure ([`data/make_sample.py`](../data/make_sample.py)). Its homes are invented, drawn from
+- **a synthetic sample** with the same structure ([`data/make_sample.py`](https://github.com/alexanderkholodov1/ml-prediction-house-prices/blob/main/data/make_sample.py)). Its homes are invented, drawn from
   rounded summary figures and not from altered listings.
 
 The published figures come from the private dataset, so the sample gives different ones.

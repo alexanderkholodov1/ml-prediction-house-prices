@@ -112,7 +112,7 @@ above mean the same there. The others:
 
 ## Computed inside the pipeline
 
-`neighbors_price_m2` is not in the files. [`src/neighbors.py`](../src/neighbors.py) computes it in each fold, only with the
+`neighbors_price_m2` is not in the files. [`src/neighbors.py`](https://github.com/alexanderkholodov1/ml-prediction-house-prices/blob/main/src/neighbors.py) computes it in each fold, only with the
 training homes of that fold: the median of log(price / covered area) of the 10 nearest homes, without the home itself or its group. It is empty if the
 home has no coordinates.
 

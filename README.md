@@ -15,9 +15,9 @@ XGBoost gave the best balance between accuracy and simplicity. The conclusions w
 results suggest that better data would improve it more than a more complex model. The pipeline runs on a synthetic dataset, with
 automated tests, and an interactive visual guide explains it step by step.
 
-[![First screen of the visual guide](docs/figures/guide.png)](docs/guide/index.html)
+[![First screen of the visual guide](docs/figures/guide.png)](https://alexanderkholodov1.github.io/ml-prediction-house-prices/docs/guide/)
 
-*[Visual guide](docs/guide/index.html): one HTML file, to download and open in a browser.*
+**[Open the visual guide](https://alexanderkholodov1.github.io/ml-prediction-house-prices/docs/guide/)**: the whole project, step by step, in the browser.
 
 ## Skills
 
@@ -34,8 +34,8 @@ automated tests, and an interactive visual guide explains it step by step.
 
 ### 1. Data
 **Criterion: one row per home, and no correction guided by its price.** Raw listings are repetitive, incomplete and sometimes wrong. The
-[cleaning](notebooks/01_cleaning.ipynb) turns them into a consistent dataset, a picture of the market at the end of 2026, and
-[text rules](src/description.py) recover from the descriptions what the portal does not publish as a field.
+[cleaning](https://github.com/alexanderkholodov1/ml-prediction-house-prices/blob/main/notebooks/01_cleaning.ipynb) turns them into a consistent dataset, a picture of the market at the end of 2026, and
+[text rules](https://github.com/alexanderkholodov1/ml-prediction-house-prices/blob/main/src/description.py) recover from the descriptions what the portal does not publish as a field.
 
 ### 2. Exploration
 **Criterion: every finding ends in a modeling decision.** Prices are very skewed, so the model learns their logarithm. Size dominates the
@@ -43,8 +43,8 @@ price, location is often missing, and similar homes can ask very different price
 
 ### 3. Validation
 **Criterion: the model never sees the answer, not even indirectly.** Units of the same project stay on the same side of each partition, and
-everything that learns from the data is fitted inside a [single pipeline](src/model.py). This includes the
-[price of the neighboring homes](src/neighbors.py), a custom step that excludes the home being predicted.
+everything that learns from the data is fitted inside a [single pipeline](https://github.com/alexanderkholodov1/ml-prediction-house-prices/blob/main/src/model.py). This includes the
+[price of the neighboring homes](https://github.com/alexanderkholodov1/ml-prediction-house-prices/blob/main/src/neighbors.py), a custom step that excludes the home being predicted.
 
 ### 4. Experiments
 **Criterion: a change has to earn its complexity.** Each experiment compares one idea with a control on the same partitions, and is
@@ -101,7 +101,7 @@ suggested. The [model card](docs/model_card.md) explains why.
 
 | | |
 |---|---|
-| [Report](notebooks/02_report.ipynb) | The whole project, with code, figures and references |
+| [Report](https://github.com/alexanderkholodov1/ml-prediction-house-prices/blob/main/notebooks/02_report.ipynb) | The whole project, with code, figures and references |
 | [Experiment log](docs/experiments.md) | Every experiment, its result and the decision |
 | [Model card](docs/model_card.md) | Use, performance and limits of the model |
 | [Data collection](docs/data_collection.md) | How the listings were obtained, and why they are not published |
@@ -133,7 +133,7 @@ python experiments/e21_models.py quick       # E21 and E25 have a short version
 ```
 
 E20, E24, E27, E29 and E30 need data that is not published. They stop with a message that says so; their results are in
-[`results/`](results).
+[`results/`](https://github.com/alexanderkholodov1/ml-prediction-house-prices/tree/main/results).
 
 ```
 data/                 the synthetic sample and the script that generates it
@@ -155,4 +155,4 @@ guide/                sources of the visual guide: `python guide/build.py` build
 
 AI assistants (Claude) helped to write part of the code and the text; the decisions and the responsibility for the result are the authors'.
 
-[MIT license](LICENSE).
+[MIT license](https://github.com/alexanderkholodov1/ml-prediction-house-prices/blob/main/LICENSE).
