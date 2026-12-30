@@ -1,0 +1,49 @@
+project_listing_id,unit_id,unit_type,price_usd,area_total_m2,area_covered_m2,bedrooms,bathrooms,half_bathrooms,parking_spaces,age_label
+900000755,900000756,Local Comercial,213000,147.6,134.2,3,3,1,1,En construcción
+900000755,900000757,Apartamento,86000,56.8,51.6,1,1,1,1,En construcción
+900000755,900000758,Apartamento,74000,53.1,48.3,1,1,1,1,En construcción
+900000755,900000759,Apartamento,154000,105.7,96.1,2,2,1,1,En construcción
+900000755,900000760,Apartamento,210000,139.7,127.0,3,3,1,1,En construcción
+900000755,900000761,Apartamento,232000,161.4,146.7,3,3,1,1,En construcción
+900000762,900000763,Local Comercial,140000,110.8,100.7,2,2,1,1,En construcción
+900000762,900000764,Apartamento,69000,56.1,51.0,1,1,1,1,En construcción
+900000762,900000765,Apartamento,186000,159.3,144.8,3,3,1,1,En construcción
+900000762,900000766,Apartamento,70000,56.2,51.1,1,1,1,1,En construcción
+900000762,900000767,Apartamento,117000,98.3,89.4,2,2,1,1,En construcción
+900000762,900000768,Apartamento,182000,146.0,132.7,3,3,1,1,En construcción
+900000762,900000769,Apartamento,120000,98.1,89.2,2,2,1,1,En construcción
+900000762,900000770,Apartamento,213000,166.8,151.6,3,3,1,1,En construcción
+900000762,900000771,Apartamento,66000,54.2,49.3,1,1,1,1,En construcción
+900000762,900000772,Apartamento,69000,56.5,51.4,1,1,1,1,En construcción
+900000762,900000773,Apartamento,72000,58.3,53.0,1,1,1,1,En construcción
+900000774,900000775,Local Comercial,166000,145.1,131.9,3,3,1,1,En construcción
+900000774,900000776,Apartamento,76000,63.4,57.6,1,1,1,1,En construcción
+900000774,900000777,Apartamento,112000,96.4,87.6,2,2,1,1,En construcción
+900000774,900000778,Apartamento,65000,56.1,51.0,1,1,1,1,En construcción
+900000774,900000779,Apartamento,182000,150.8,137.1,3,3,1,1,En construcción
+900000780,900000781,Local Comercial,143000,102.5,93.2,2,2,1,1,En construcción
+900000780,900000782,Apartamento,159000,110.2,100.2,2,2,1,1,En construcción
+900000780,900000783,Apartamento,205000,136.4,124.0,3,3,1,1,En construcción
+900000780,900000784,Apartamento,168000,112.4,102.2,2,2,1,1,En construcción
+900000780,900000785,Apartamento,207000,139.0,126.4,3,3,1,1,En construcción
+900000780,900000786,Apartamento,217000,145.2,132.0,3,3,1,1,En construcción
+900000780,900000787,Apartamento,89000,58.5,53.2,1,1,1,1,En construcción
+900000788,900000789,Local Comercial,191000,144.0,130.9,3,3,1,1,En construcción
+900000788,900000790,Apartamento,73000,61.7,56.1,1,1,1,1,En construcción
+900000788,900000791,Apartamento,67000,53.7,48.8,1,1,1,1,En construcción
+900000788,900000792,Apartamento,195000,163.8,148.9,3,3,1,1,En construcción
+900000788,900000793,Apartamento,174000,147.3,133.9,3,3,1,1,En construcción
+900000788,900000794,Apartamento,209000,166.8,151.6,3,3,1,1,En construcción
+900000788,900000795,Apartamento,130000,109.5,99.5,2,2,1,1,En construcción
+900000788,900000796,Apartamento,172000,147.3,133.9,3,3,1,1,En construcción
+900000788,900000797,Apartamento,122000,102.9,93.5,2,2,1,1,En construcción
+900000788,900000798,Apartamento,200000,166.7,151.5,3,3,1,1,En construcción
+900000788,900000799,Apartamento,177000,142.1,129.2,3,3,1,1,En construcción
+900000800,900000801,Local Comercial,207000,163.8,148.9,3,3,1,1,En construcción
+900000800,900000802,Apartamento,126000,102.2,92.9,2,2,1,1,En construcción
+900000800,900000803,Apartamento,133000,102.6,93.3,2,2,1,1,En construcción
+900000800,900000804,Apartamento,195000,161.7,147.0,3,3,1,1,En construcción
+900000800,900000805,Apartamento,138000,108.2,98.4,2,2,1,1,En construcción
+900000800,900000806,Apartamento,206000,165.0,150.0,3,3,1,1,En construcción
+900000800,900000807,Apartamento,186000,158.1,143.7,3,3,1,1,En construcción
+900000800,900000808,Apartamento,172000,137.5,125.0,3,3,1,1,En construcción
